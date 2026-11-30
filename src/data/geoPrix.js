@@ -821,10 +821,14 @@ export const PRIX_TITLE_OVERRIDES = {
       'Prothèse dentaire à Yaoundé : couronne, bridge, dentier ou prothèse sur implant, et les postes qui font varier le devis en FCFA au Cameroun.',
   },
   // Boucle GSC 02/11/2026 : pages /prix/ jamais retitrées, position 5-8 et 0-3 clics
+  // Boucle GSC 30/11/2026 : title du 02/11 mesuré au crawl du 18/11 — 280 imp, 5 clics, 1,79 %,
+  // pos 6,5, et « prothèse dentaire prix abidjan » en pos 4,1 sur 25 imp sans clic. Deux autres URL
+  // servent un snippet quasi identique (« Prix prothèse dentaire à Abidjan » vs « en Côte
+  // d’Ivoire ») : la page ville nomme donc d’abord la ville, puis les trois prothèses.
   '/prix/prothese-dentaire-abidjan': {
-    title: 'Prix prothèse dentaire à Abidjan : couronne, bridge, dentier en FCFA',
+    title: 'Prothèse dentaire à Abidjan : prix couronne, bridge, dentier en FCFA',
     description:
-      'Couronne, bridge, prothèse amovible ou sur implant : à Abidjan, le tarif dépend des dents concernées, du laboratoire et des essayages. Ce qu’un devis doit détailler.',
+      'Couronne, bridge ou dentier : à Abidjan, le prix dépend des dents concernées, du laboratoire et des essayages. Les postes qu’un devis doit détailler en FCFA.',
   },
   '/prix/soins-dentaires-courants-cameroun': {
     title: 'Prix des soins dentaires au Cameroun : détartrage, carie, extraction',
@@ -894,6 +898,36 @@ export const PRIX_TITLE_OVERRIDES = {
     title: 'Facette dentaire prix au Sénégal : composite, céramique et tarifs FCFA',
     description:
       'Facettes en composite ou en céramique au Sénégal : le prix dépend du matériau, du nombre de dents et du travail de laboratoire. Ce qu’un devis doit inclure.',
+  },
+  // Boucle GSC 30/11/2026 — quatre pages jamais retitrées, title de gabarit mesuré au crawl
+  // (facettes CI 21/11, prothèse Abidjan 18/11, dentier Cameroun 31/10, appareil Douala 16/11).
+  // 1) « facette dentaire prix abidjan » : 20 imp en position 2,0 et 0 clic, alors que les
+  //    impressions de la page ont triplé (56 → 141) en perdant des clics (4 → 3, CTR 7,1 % → 2,1 %).
+  //    Le gabarit dit « en Côte d’Ivoire », la requête dit « Abidjan » et le matériau.
+  '/prix/facettes-dentaires-cote-divoire': {
+    title: 'Facette dentaire prix Abidjan : composite, céramique, tarifs FCFA',
+    description:
+      'Prix d’une facette dentaire à Abidjan : le composite ou la céramique, le nombre de dents et le travail de laboratoire font varier le devis en FCFA.',
+  },
+  // 2) /prix/prothese-dentaire-abidjan : 280 imp / 5 clics / 1,79 % à la position 6,5, et
+  //    « prothèse dentaire prix abidjan » en position 4,1 sur 25 imp sans clic. Deux autres URL
+  //    portent un title quasi identique (« Prix prothèse dentaire à Abidjan » vs « en Côte
+  //    d’Ivoire ») : la page ville nomme donc d’abord la ville et les trois prothèses.
+  // 3) /prix/prothese-amovible-dentier-cameroun : 58 imp, 0 clic, position 6,8, impressions
+  //    passées de 21 à 58. La requête observée est « prothèse dentaire amovible prix » ; le
+  //    gabarit ne disait que « dentier ».
+  '/prix/prothese-amovible-dentier-cameroun': {
+    title: 'Prothèse dentaire amovible au Cameroun : prix du dentier en FCFA',
+    description:
+      'Combien coûte un dentier au Cameroun ? Prothèse amovible partielle ou complète : le matériau, le nombre de dents et le laboratoire font le prix FCFA.',
+  },
+  // 4) /prix/appareil-dentaire-douala : 51 imp et 0 clic à la position 5,2 (21 imp / 1 clic avant).
+  //    La page pays a pris « bagues, gouttières, FCFA » le 28/11 : la page ville garde Douala et
+  //    nomme les deux types d’appareil pour ne pas servir le même snippet.
+  '/prix/appareil-dentaire-douala': {
+    title: 'Appareil dentaire à Douala : prix des bagues et gouttières en FCFA',
+    description:
+      'Bagues métalliques, céramiques ou gouttières transparentes : à Douala, le prix dépend du type d’appareil, du bilan initial et du nombre de contrôles.',
   },
 }
 

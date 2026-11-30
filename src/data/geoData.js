@@ -1221,6 +1221,14 @@ export const GEO_TITLE_OVERRIDES = {
     description:
       'Équipez un cabinet dentaire en Côte d’Ivoire : fauteuil, compresseur, stérilisation et imagerie. Devis sous 24 h à Abidjan, installation et SAV AfriSmile.',
   },
+  // Boucle GSC 30/11/2026 : page la plus vue de la famille consommables (61 imp, 0 clic, pos 5,8,
+  // 50 imp / 1 clic la période précédente). Les gants se cherchent par matière (« gants nitrile »,
+  // « gants d’examen »), absente du title de gabarit.
+  '/equipements/gants-medicaux-cameroun': {
+    title: 'Gants médicaux nitrile et latex au Cameroun : prix et devis | AfriSmile',
+    description:
+      'Gants d’examen nitrile et latex au Cameroun : devis sous 24 h à Douala, tarifs de gros et livraison. Confort et conformité avec AfriSmile.',
+  },
 }
 
 let _allPages = null
@@ -1243,6 +1251,12 @@ export function getAllGeoPages() {
   GEO_COUNTRIES.forEach((country) => pages.push(buildCountryHub(country)))
   pages.push(buildPaysIndex())
   pages.forEach((page) => {
+    // Plusieurs gabarits de compétence commencent la description par « {plural} » (« gants
+    // médicaux nitrile... ») : un snippet qui démarre en bas de casse se lit comme un fragment
+    // de phrase. On remet la première lettre en capitale pour toute la famille.
+    if (page.description) {
+      page.description = page.description.charAt(0).toUpperCase() + page.description.slice(1)
+    }
     const override = GEO_TITLE_OVERRIDES[page.path]
     if (override) {
       if (override.title) page.title = override.title

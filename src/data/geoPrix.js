@@ -835,10 +835,18 @@ export const PRIX_TITLE_OVERRIDES = {
     description:
       'Détartrage, traitement de carie, extraction : au Cameroun, le tarif dépend de l’acte, des radiographies et du nombre de séances. Ce qu’un devis doit inclure.',
   },
+  // Boucle GSC 30/11/2026 : title à 68 caractères (tronqué en SERP) et « blanchiment dentaire
+  // abidjan prix » (10 imp) se partageait entre cette page pays et /prix/blanchiment-dentaire-abidjan
+  // (5 imp, pos 5,4). La page pays garde le cadrage national + la devise, la page ville prend Abidjan.
   '/prix/blanchiment-dentaire-cote-divoire': {
-    title: 'Combien coûte un blanchiment dentaire en Côte d’Ivoire ? Tarifs FCFA',
+    title: 'Blanchiment dentaire en Côte d’Ivoire : prix FCFA et séances',
     description:
       'Blanchiment au fauteuil ou gouttières à domicile : en Côte d’Ivoire, le prix varie selon la technique, le nombre de séances et le contrôle préalable.',
+  },
+  '/prix/blanchiment-dentaire-abidjan': {
+    title: 'Blanchiment dentaire à Abidjan : prix FCFA et devis',
+    description:
+      'Combien coûte un blanchiment dentaire à Abidjan ? Fauteuil ou gouttières, nombre de séances, contrôle préalable : ce qu’un devis doit détailler en FCFA.',
   },
   // Boucle GSC 16/11/2026 : trois pages jamais retitrées (title de gabarit, indexé et mesuré) où la
   // requête réelle n’apparaît pas en tête. La page pays Côte d’Ivoire garde « détartrage dentaire

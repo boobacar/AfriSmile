@@ -25,6 +25,13 @@ export const CATEGORIES = [
     description:
       'Meubles bas et suspendus avec plan de travail continu, et chariots mobiles à tiroirs pour garder les consommables à portée de main pendant les soins.',
   },
+  {
+    slug: 'consommables',
+    nom: 'Consommables',
+    accroche: 'Collage, endodontie, prévention : les produits consommés au quotidien.',
+    description:
+      'L’essentiel du plateau technique : gels de mordançage et barrières gingivales, résines provisoires, ciments et pâtes canalaires, solvants de désobturation, révélateurs de carie, fluorure d’argent diamine, pâtes de dévitalisation et canules d’aspiration. Tous de la marque Longly, dans les conditionnements du fournisseur.',
+  },
 ]
 
 const img = (name, alt) => ({ src: `/assets/produits/${name}.jpg`, alt })
@@ -353,7 +360,512 @@ export const PRODUCTS = [
         'Chariot mobile de cabinet dentaire : cinq tiroirs, plateau à rebord, roulettes. Range les consommables à portée de main pendant les soins. Devis matériel dentaire.',
     },
     equipementPath: '/equipements/consommables-dentaires-senegal',
+  },  {
+    slug: 'gel-mordancant',
+    categorie: 'consommables',
+    nom: 'Gel mordançant à l’acide phosphorique',
+    modele: 'LL-Etch 35 Gel',
+    accroche: 'Le gel qui prépare l’émail avant chaque collage.',
+    description: [
+      'Le mordançage à l’acide phosphorique crée les micro-porosités qui font tenir un collage composite. Le gel s’applique sur l’émail — et sur la dentine selon la technique retenue — puis se rince avant l’application de l’adhésif.',
+      'Nous livrons la référence LL-Etch 35 Gel en seringue de 5 mL, prête à l’emploi. Elle se conserve à température ambiante, à l’abri de la lumière.',
+    ],
+    points: [
+      'Référence LL-Etch 35 Gel',
+      'Seringue de 5 mL',
+      'Gel prêt à l’emploi',
+      'Rinçage à l’eau avant collage',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Référence', value: 'LL-Etch 35 Gel' },
+      { label: 'Conditionnement', value: '5 mL par seringue' },
+      { label: 'Famille', value: 'Collage' },
+    ],
+    images: [
+      img('cons-gel-mordancant-1', 'Seringue de gel mordançant phosphorique Longly LL-Etch 35, 5 mL'),
+    ],
+    seo: {
+      title: 'Gel mordançant phosphorique LL-Etch 35 | AfriSmile',
+      description:
+        'Gel mordançant à l’acide phosphorique LL-Etch 35, seringue de 5 mL, pour préparer l’émail avant collage. Fourniture pour cabinets dentaires, sur devis.',
+    },
   },
+  {
+    slug: 'barriere-gingivale',
+    categorie: 'consommables',
+    nom: 'Barrière gingivale photopolymérisable',
+    modele: 'LC Gingival Barrier',
+    accroche: 'Isole la gencive du produit de blanchiment ou du composite.',
+    description: [
+      'La barrière gingivale est un gel que l’on applique sur la gencive avant un blanchiment au fauteuil ou un collage étendu, puis que l’on photopolymérise. Elle se retire ensuite d’un seul bloc.',
+      'Elle empêche le produit actif d’atteindre le tissu gingival. La mise en place prend quelques secondes, à la seringue.',
+    ],
+    points: [
+      'Application à la seringue',
+      'Photopolymérisation rapide',
+      'Retrait d’un seul bloc',
+      'Blanchiment et collages étendus',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Gel barrière photopolymérisable' },
+      { label: 'Famille', value: 'Collage et blanchiment' },
+      { label: 'Conditionnement', value: 'Communiqué sur devis' },
+    ],
+    images: [
+      img('cons-barriere-gingivale-1', 'Seringue de barrière gingivale photopolymérisable Longly'),
+    ],
+    seo: {
+      title: 'Barrière gingivale photopolymérisable LC | AfriSmile',
+      description:
+        'Barrière gingivale photopolymérisable en seringue : protège la gencive pendant le blanchiment et les collages étendus. Pour cabinets dentaires, sur devis.',
+    },
+  },
+  {
+    slug: 'provisoires',
+    categorie: 'consommables',
+    nom: 'Résines de restauration provisoire',
+    modele: 'Temporary LC / CL',
+    accroche: 'Des provisoires esthétiques en quelques minutes, sans laboratoire.',
+    description: [
+      'Résines de restauration provisoire en version photopolymérisable (LC) et en version CL, pour réaliser au fauteuil couronnes, bridges et inlays provisoires.',
+      'Le matériau se sculpte, se photopolymérise puis se polit comme un composite. Le patient repart avec un provisoire fonctionnel le jour même, en attendant la pièce définitive.',
+    ],
+    points: [
+      'Couronnes, bridges et inlays provisoires',
+      'Versions LC et CL',
+      'Sculpture et polissage au fauteuil',
+      'Teintes communiquées sur devis',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Produits', value: 'Temporary LC Resin, Temporary CL Resin, Temporary Filling Material' },
+      { label: 'Usage', value: 'Prothèses provisoires au fauteuil' },
+      { label: 'Famille', value: 'Restauration' },
+    ],
+    images: [
+      img('cons-provisoires-1', 'Seringue de résine provisoire photopolymérisable Temporary LC Resin'),
+      img('cons-provisoires-2', 'Seringue de résine provisoire Temporary CL Resin Longly'),
+      img('cons-provisoires-3', 'Matériau de restauration provisoire en seringue et embouts'),
+    ],
+    seo: {
+      title: 'Résine de restauration provisoire dentaire | AfriSmile',
+      description:
+        'Résines de restauration provisoire LC et CL pour couronnes, bridges et inlays réalisés au fauteuil. Matériel pour cabinets dentaires, sur devis.',
+    },
+  },
+  {
+    slug: 'i-mta-sp',
+    categorie: 'consommables',
+    nom: 'Ciment canalaire biocéramique i-MTA SP',
+    modele: 'i-MTA SP',
+    accroche: 'Scellement canalaire biocéramique, seringue prête à l’emploi.',
+    description: [
+      'i-MTA SP est un ciment d’obturation canalaire biocéramique présenté en seringue prête à l’emploi, avec aiguilles. Il sert au scellement des canaux pendant le traitement endodontique.',
+      'La seringue évite la préparation au fauteuil : le ciment se dépose directement dans le canal, puis les cônes sont mis en place.',
+    ],
+    points: [
+      'Ciment biocéramique prêt à l’emploi',
+      'Seringue et aiguilles fournies',
+      'Conditionnement 2 g par tube',
+      'Scellement canalaire',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Ciment d’obturation canalaire biocéramique' },
+      { label: 'Conditionnement', value: '2 g/tube + aiguilles' },
+      { label: 'Famille', value: 'Endodontie' },
+    ],
+    images: [
+      img('cons-i-mta-sp-1', 'Boîte et seringue du ciment canalaire biocéramique i-MTA SP'),
+      img('cons-i-mta-sp-2', 'Ciment i-MTA SP en seringue prête à l’emploi'),
+      img('cons-i-mta-sp-3', 'Conditionnements i-MTA SP en 1 g et 2 g'),
+      img('cons-i-mta-sp-4', 'Coffret i-MTA SP avec seringue et aiguilles'),
+    ],
+    seo: {
+      title: 'Ciment canalaire biocéramique i-MTA SP | AfriSmile',
+      description:
+        'Ciment d’obturation canalaire biocéramique i-MTA SP en seringue prête à l’emploi avec aiguilles, 2 g par tube. Pour cabinets dentaires, sur devis.',
+    },
+  },
+  {
+    slug: 'i-mta-bp',
+    categorie: 'consommables',
+    nom: 'Ciment i-MTA Bp',
+    modele: 'i-MTA Bp',
+    accroche: 'Le MTA en poudre, pour les cas qui demandent un matériau de choix.',
+    description: [
+      'i-MTA Bp est un ciment à base de MTA conditionné pour la préparation au fauteuil. Il s’utilise là où un matériau biocompatible est recherché pour l’obturation canalaire et les réparations.',
+      'La pâte se prépare au moment du soin, avec la spatule et le support habituels, puis se met en place dans le canal ou sur la zone à traiter.',
+    ],
+    points: [
+      'Ciment à base de MTA',
+      'Préparation au fauteuil',
+      'Obturation et réparations',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Ciment MTA' },
+      { label: 'Famille', value: 'Endodontie' },
+      { label: 'Conditionnement', value: 'Communiqué sur devis' },
+    ],
+    images: [
+      img('cons-i-mta-bp-1', 'Flacon de ciment i-MTA Bp Longly pour obturation canalaire'),
+    ],
+    seo: {
+      title: 'Ciment MTA i-MTA Bp pour endodontie | AfriSmile',
+      description:
+        'Ciment i-MTA Bp à base de MTA, préparé au fauteuil pour l’obturation canalaire et les réparations. Matériel dentaire professionnel, devis sur demande.',
+    },
+  },
+  {
+    slug: 'obturation-permanente',
+    categorie: 'consommables',
+    nom: 'Pâte d’obturation canalaire permanente',
+    modele: 'Permanent Root Canal Filling',
+    accroche: 'Obturation définitive du canal : poudre 15 g et liquide 10 mL.',
+    description: [
+      'Cette pâte d’obturation canalaire permanente se présente en pot de 15 g avec un flacon de liquide de 10 mL. Le mélange se prépare au moment du soin, puis s’introduit dans le canal avec le matériel habituel.',
+      'Sa consistance laisse le temps de placer les cônes et de contrôler la longueur de travail avant la prise.',
+    ],
+    points: [
+      'Obturation canalaire permanente',
+      'Pot de 15 g et liquide de 10 mL',
+      'Préparation au moment du soin',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Pâte d’obturation canalaire' },
+      { label: 'Conditionnement', value: '15 g + 10 mL' },
+      { label: 'Famille', value: 'Endodontie' },
+    ],
+    images: [
+      img('cons-obturation-permanente-1', 'Pot de 15 g et flacon de 10 mL de pâte d’obturation canalaire permanente'),
+    ],
+    seo: {
+      title: 'Pâte d’obturation canalaire permanente 15 g | AfriSmile',
+      description:
+        'Pâte d’obturation canalaire permanente en pot de 15 g avec liquide de 10 mL, à préparer au moment du soin. Fourniture pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'hydroxyde-calcium',
+    categorie: 'consommables',
+    nom: 'Hydroxyde de calcium canalaire',
+    modele: 'Calcium Hydroxide',
+    accroche: 'Le pansement intracanalaire entre deux séances.',
+    description: [
+      'L’hydroxyde de calcium s’utilise comme pansement intracanalaire temporaire entre deux séances : il est déposé dans le canal nettoyé, puis retiré avant l’obturation définitive.',
+      'Nous fournissons aussi la version prémélangée avec de l’iodoforme, pour les cas qui demandent cette association.',
+    ],
+    points: [
+      'Pansement intracanalaire',
+      'Version prémélangée avec iodoforme',
+      'Retrait avant obturation',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Produits', value: 'Calcium Hydroxide Root Canal Disinfectant, pâte hydroxyde de calcium + iodoforme' },
+      { label: 'Usage', value: 'Pansement canalaire temporaire' },
+      { label: 'Famille', value: 'Endodontie' },
+    ],
+    images: [
+      img('cons-hydroxyde-calcium-1', 'Seringue d’hydroxyde de calcium canalaire Longly'),
+      img('cons-hydroxyde-calcium-2', 'Pâte d’hydroxyde de calcium prémélangée avec iodoforme'),
+    ],
+    seo: {
+      title: 'Hydroxyde de calcium canalaire en seringue | AfriSmile',
+      description:
+        'Hydroxyde de calcium canalaire pour pansement temporaire, aussi disponible prémélangé avec iodoforme. Matériel d’endodontie pour cabinets, sur devis.',
+    },
+  },
+  {
+    slug: 'chlorhexidine',
+    categorie: 'consommables',
+    nom: 'Gel de chlorhexidine canalaire',
+    modele: 'Chlorhexidine Gluconate Gel',
+    accroche: 'Désinfection du canal entre deux étapes du soin.',
+    description: [
+      'Gel de digluconate de chlorhexidine utilisé pour la désinfection canalaire pendant le traitement endodontique. Il s’applique dans le canal à la seringue ou sur la lime, puis se rince.',
+      'Il complète l’irrigation habituelle, notamment dans les cas où le protocole prévoit un antiseptique supplémentaire.',
+    ],
+    points: [
+      'Désinfection canalaire',
+      'Application à la seringue',
+      'Rinçage après application',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Gel de digluconate de chlorhexidine' },
+      { label: 'Famille', value: 'Endodontie' },
+      { label: 'Conditionnement', value: 'Communiqué sur devis' },
+    ],
+    images: [
+      img('cons-chlorhexidine-1', 'Seringue de gel de chlorhexidine canalaire Longly'),
+    ],
+    seo: {
+      title: 'Gel de chlorhexidine canalaire Longly | AfriSmile',
+      description:
+        'Gel de chlorhexidine canalaire en seringue pour la désinfection du canal pendant le traitement endodontique. Fourniture pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'edta',
+    categorie: 'consommables',
+    nom: 'Gel EDTA de lubrification canalaire',
+    modele: 'EDTA Gel',
+    accroche: 'Élimine la boue dentinaire et facilite le passage des limes.',
+    description: [
+      'Le gel EDTA chélate les ions minéraux : il élimine la boue dentinaire laissée par l’instrumentation et lubrifie le canal. Il s’applique après une séquence de limes, puis se rince.',
+      'Nous fournissons le gel EDTA et sa version lubrifiante, dédiée au passage des instruments.',
+    ],
+    points: [
+      'Élimination de la boue dentinaire',
+      'Lubrification du canal',
+      'Rinçage après application',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Produits', value: 'EDTA Gel, EDTA Root Canal Lubricating Gel' },
+      { label: 'Usage', value: 'Nettoyage et lubrification canalaire' },
+      { label: 'Famille', value: 'Endodontie' },
+    ],
+    images: [
+      img('cons-edta-1', 'Seringue de gel EDTA pour le nettoyage canalaire'),
+      img('cons-edta-2', 'Gel EDTA de lubrification canalaire en seringue'),
+    ],
+    seo: {
+      title: 'Gel EDTA canalaire : nettoyage et lubrification | AfriSmile',
+      description:
+        'Gel EDTA canalaire pour éliminer la boue dentinaire et lubrifier le canal, aussi disponible en version lubrifiante. Pour cabinets dentaires, sur devis.',
+    },
+  },
+  {
+    slug: 'revelateur-carie',
+    categorie: 'consommables',
+    nom: 'Révélateur de carie',
+    modele: 'Caries Indicator',
+    accroche: 'Colore la dentine infectée pour ne retirer que le nécessaire.',
+    description: [
+      'Le révélateur de carie teinte la dentine infectée : le praticien voit où s’arrêter pendant l’éviction et préserve la dentine saine.',
+      'Il s’applique sur la lésion avec un applicateur, puis la zone colorée est retirée à la fraise ou à la curette.',
+    ],
+    points: [
+      'Repérage de la dentine infectée',
+      'Éviction sélective',
+      'Application au fauteuil',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Révélateur de carie' },
+      { label: 'Usage', value: 'Éviction sélective' },
+      { label: 'Famille', value: 'Diagnostic' },
+    ],
+    images: [
+      img('cons-revelateur-carie-1', 'Flacon de révélateur de carie Longly avec applicateur'),
+    ],
+    seo: {
+      title: 'Révélateur de carie dentaire Longly | AfriSmile',
+      description:
+        'Révélateur de carie qui colore la dentine infectée pour guider l’éviction sélective au fauteuil. Fourniture pour cabinets dentaires, devis sur demande.',
+    },
+  },
+  {
+    slug: 'eviction-carie',
+    categorie: 'consommables',
+    nom: 'Gel d’éviction de la carie',
+    modele: 'Caries Remover',
+    accroche: 'Ramollit la dentine carieuse avant l’éviction.',
+    description: [
+      'Gel chimio-mécanique appliqué sur la lésion : il ramollit la dentine carieuse, que le praticien retire ensuite à la curette. La technique limite le recours à la fraise et préserve davantage de tissu sain.',
+      'Le conditionnement est de type injection, pour un dépôt localisé sur la lésion.',
+    ],
+    points: [
+      'Éviction chimio-mécanique',
+      'Conditionnement injection',
+      'Application localisée',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Gel d’éviction de la carie' },
+      { label: 'Conditionnement', value: 'Type injection' },
+      { label: 'Famille', value: 'Restauration' },
+    ],
+    images: [
+      img('cons-eviction-carie-1', 'Seringue de gel d’éviction de la carie Caries Remover'),
+    ],
+    seo: {
+      title: 'Gel d’éviction de la carie Caries Remover | AfriSmile',
+      description:
+        'Gel chimio-mécanique d’éviction de la carie, en conditionnement injection, pour retirer la dentine ramollie à la curette. Pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'sdf',
+    categorie: 'consommables',
+    nom: 'Fluorure d’argent diamine 38 % (SDF)',
+    modele: 'Longly SDF 38 %',
+    accroche: 'Arrête la carie là où le traitement conventionnel n’est pas possible.',
+    description: [
+      'Solution de fluorure d’argent diamine à 38 %, appliquée localement sur une lésion carieuse. Elle arrête la progression de la carie et réduit l’hypersensibilité dentinaire.',
+      'Elle est utilisée quand le soin conventionnel n’est pas réalisable : dents temporaires, patients peu coopérants, zones difficiles d’accès. La solution colore la lésion — un point à expliquer au patient avant l’application.',
+    ],
+    points: [
+      '38 % de fluorure d’argent diamine',
+      'Arrêt de la progression carieuse',
+      'Réduction de l’hypersensibilité',
+      'Étui de 100 applicateurs',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Concentration', value: '38 % de fluorure d’argent diamine' },
+      { label: 'Applicateurs', value: '100 par étui' },
+      { label: 'Famille', value: 'Prévention' },
+    ],
+    images: [
+      img('cons-sdf-1', 'Coffret de fluorure d’argent diamine 38 % avec applicateurs'),
+    ],
+    seo: {
+      title: 'Fluorure d’argent diamine 38 % (SDF) Longly | AfriSmile',
+      description:
+        'Solution de fluorure d’argent diamine à 38 % avec applicateurs, pour arrêter la carie et réduire l’hypersensibilité. Pour cabinets dentaires, sur devis.',
+    },
+  },
+  {
+    slug: 'antipulp',
+    categorie: 'consommables',
+    nom: 'Pâte de dévitalisation Antipulp',
+    modele: 'Antipulp / Quick-effect',
+    accroche: 'Dévitalisation sans arsenic, en dose unitaire.',
+    description: [
+      'Antipulp est une pâte de dévitalisation sans arsenic, conditionnée en dose unitaire. Elle s’utilise chez l’enfant comme chez l’adulte, lorsqu’un traitement canalaire ne peut pas être réalisé immédiatement.',
+      'La version Quick-effect est présentée pour une dévitalisation plus rapide. La pâte est colorée pour être repérée facilement au moment du retrait.',
+    ],
+    points: [
+      'Sans arsenic',
+      'Dose unitaire à usage unique',
+      'Enfant et adulte',
+      'Version Quick-effect disponible',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Pâte de dévitalisation' },
+      { label: 'Arsenic', value: 'Sans arsenic' },
+      { label: 'Conditionnement', value: 'Dose unitaire' },
+    ],
+    images: [
+      img('cons-antipulp-1', 'Boîte de pâte de dévitalisation Antipulp en doses unitaires'),
+      img('cons-antipulp-2', 'Pâte de dévitalisation Antipulp version Quick-effect'),
+    ],
+    seo: {
+      title: 'Pâte de dévitalisation Antipulp sans arsenic | AfriSmile',
+      description:
+        'Pâte de dévitalisation Antipulp sans arsenic, en dose unitaire, pour enfant et adulte. Version Quick-effect disponible. Devis pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'desocclusol',
+    categorie: 'consommables',
+    nom: 'Solvant de désobturation Desocclusol',
+    modele: 'Desocclusol',
+    accroche: 'Ramollit le ciment et la gutta-percha pour reprendre un traitement.',
+    description: [
+      'Desocclusol est un solvant des ciments d’obturation canalaire à l’eugénol. Il ramollit le matériau en place — y compris les cônes de gutta-percha et la gutta chaude — pour permettre la reprise de traitement.',
+      'Quelques gouttes dans le canal, le temps que le ciment ramollisse, puis le matériau se retire avec les instruments habituels.',
+    ],
+    points: [
+      'Reprise de traitement canalaire',
+      'Ciments à l’eugénol',
+      'Gutta-percha et gutta chaude',
+      'Flacon compte-gouttes',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Solvant de ciment canalaire' },
+      { label: 'Usage', value: 'Désobturation' },
+      { label: 'Famille', value: 'Endodontie' },
+    ],
+    images: [
+      img('cons-desocclusol-1', 'Flacon de solvant de désobturation Desocclusol'),
+    ],
+    seo: {
+      title: 'Desocclusol : solvant de désobturation canalaire | AfriSmile',
+      description:
+        'Desocclusol, solvant des ciments canalaires à l’eugénol et de la gutta-percha, pour la reprise de traitement. Fourniture pour cabinets, sur devis.',
+    },
+  },
+  {
+    slug: 'onguent-parodontal',
+    categorie: 'consommables',
+    nom: 'Onguent parodontal',
+    modele: 'Periodontal Ointment',
+    accroche: 'Soin local des symptômes parodontaux, en seringue.',
+    description: [
+      'Onguent destiné au soin local des symptômes parodontaux : il s’applique dans le sillon gingival avec la seringue fournie, en complément du traitement parodontal.',
+      'Le fournisseur le présente comme un produit qui aide à contrôler et prévenir les symptômes parodontaux. La composition exacte figure sur la fiche technique, communiquée avec le devis.',
+    ],
+    points: [
+      'Application dans le sillon gingival',
+      'Seringues prêtes à l’emploi',
+      'En complément du traitement parodontal',
+      'Marque Longly',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Longly' },
+      { label: 'Type', value: 'Onguent parodontal' },
+      { label: 'Conditionnement', value: 'Seringues' },
+      { label: 'Famille', value: 'Parodontie' },
+    ],
+    images: [
+      img('cons-onguent-parodontal-1', 'Seringues d’onguent parodontal Longly et leur boîte'),
+    ],
+    seo: {
+      title: 'Onguent parodontal en seringue Longly | AfriSmile',
+      description:
+        'Onguent parodontal en seringue pour le soin local des symptômes gingivaux, en complément du traitement parodontal. Pour cabinets dentaires, sur devis.',
+    },
+  },
+  {
+    slug: 'canule-aspiration',
+    categorie: 'consommables',
+    nom: 'Canule d’aspiration jetable',
+    modele: 'Saliva Ejector',
+    accroche: 'L’aspiration souple qui reste en place pendant le soin.',
+    description: [
+      'Canule d’aspiration souple à embout recourbé, utilisée pour évacuer la salive et l’eau de refroidissement pendant les soins. Elle se cale au coin de la bouche et tient sans être maintenue.',
+      'Conditionnée en sachets, à usage unique.',
+    ],
+    points: [
+      'Embout souple recourbé',
+      'Maintien sans intervention',
+      'Usage unique',
+      'Conditionnement en sachets',
+    ],
+    specs: [
+      { label: 'Type', value: 'Canule d’aspiration' },
+      { label: 'Usage', value: 'Évacuation de la salive pendant les soins' },
+      { label: 'Conditionnement', value: 'Sachets, usage unique' },
+    ],
+    images: [
+      img('cons-canule-aspiration-1', 'Canules d’aspiration jetables à embout recourbé'),
+      img('cons-canule-aspiration-2', 'Canule d’aspiration jetable présentée sur fond blanc'),
+      img('cons-canule-aspiration-3', 'Lot de canules d’aspiration jetables conditionnées en sachet'),
+    ],
+    seo: {
+      title: 'Canule d’aspiration jetable (saliva ejector) | AfriSmile',
+      description:
+        'Canule d’aspiration jetable à embout recourbé pour évacuer salive et eau de refroidissement pendant les soins. Consommable pour cabinets dentaires.',
+    },
+  },
+
 ]
 
 // --- helpers de routage / SEO ---

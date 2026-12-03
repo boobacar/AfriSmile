@@ -1,212 +1,198 @@
 import { Link } from 'react-router-dom'
-import { CheckCircle2 } from 'lucide-react'
-import PromoBanner from '../components/PromoBanner'
-import QuoteForm from '../components/QuoteForm'
-import ChairComparator from '../components/ChairComparator'
-import PageHero from '../components/PageHero'
-import { blogPosts, brands, categories } from '../data/siteData'
-import { PRODUCTS, produitPathFor } from '../data/catalog'
+import { CATEGORIES, PRODUCTS, produitPathFor, produitsDeCategorie } from '../data/catalog'
+import { blogPosts } from '../data/siteData'
 
-const trustSignals = ['Livraison & installation', 'Assistance rapide', 'Formation de votre équipe', 'Conseils avant achat']
-const prioritySeoSlugs = [
-  'fournisseur-materiel-dentaire-senegal-checklist-pro-2026',
+// Page d'accueil volontairement sobre : une entrée catalogue, quatre photos réelles,
+// trois informations utiles et les derniers guides. Pas de bandeau promotionnel,
+// pas de cartes empilées ni de listes de liens déguisées en boutons.
+
+const SELECTION = ['m8-pro', 'i-mta-sp', 'autoclave-mona-lcd', 'canule-aspiration']
+
+const GUIDES = [
   'devis-materiel-dentaire-senegal-comment-comparer-2026',
   'materiel-cabinet-dentaire-complet-prix-senegal-2026',
+  'fournisseur-materiel-dentaire-senegal-checklist-pro-2026',
 ]
-const prioritySeoPosts = prioritySeoSlugs
   .map((slug) => blogPosts.find((post) => post.slug === slug))
   .filter(Boolean)
-const westAfricaMarkets = [
-  { to: '/materiel-dentaire-cote-divoire', label: 'Côte d’Ivoire / Abidjan' },
-  { to: '/materiel-dentaire-mali', label: 'Mali / Bamako' },
-  { to: '/materiel-dentaire-burkina-faso', label: 'Burkina Faso / Ouagadougou' },
-  { to: '/materiel-dentaire-cameroun', label: 'Cameroun / Douala & Yaoundé' },
-  { to: '/materiel-dentaire-ghana', label: 'Ghana / Accra & Kumasi' },
-  { to: '/materiel-dentaire-nigeria', label: 'Nigeria / Lagos & Abuja' },
-  { to: '/materiel-dentaire-mauritanie', label: 'Mauritanie / Nouakchott' },
-  { to: '/materiel-dentaire-niger', label: 'Niger / Niamey' },
-  { to: '/materiel-dentaire-guinee-bissau', label: 'Guinée-Bissau / Bissau' },
+
+const MARCHES = [
+  { to: '/materiel-dentaire-senegal', label: 'Sénégal' },
+  { to: '/materiel-dentaire-cote-divoire', label: 'Côte d’Ivoire' },
+  { to: '/materiel-dentaire-mali', label: 'Mali' },
+  { to: '/materiel-dentaire-burkina-faso', label: 'Burkina Faso' },
+  { to: '/materiel-dentaire-cameroun', label: 'Cameroun' },
+  { to: '/materiel-dentaire-ghana', label: 'Ghana' },
+  { to: '/pays', label: 'Tous les pays' },
 ]
 
 export default function HomePage() {
-  return (
-    <main className="container-page page-wrap space-y-10">
-      <PageHero
-        eyebrow="Distributeur dentaire professionnel"
-        title="Matériel dentaire au Sénégal pour équiper votre cabinet avec confiance"
-        subtitle="AfriSmile accompagne les cabinets dentaires au Sénégal et en Afrique de l’Ouest avec des devis rapides et détaillés, l’installation et une assistance fiable après la mise en service."
-        image="/assets/page-home.jpg"
-        chips={['Sénégal + Afrique de l’Ouest', 'Devis personnalisés sous 24h', 'Installation et suivi complet']}
-      >
-        <Link to="/produits" className="btn-primary">Voir le catalogue</Link>
-      </PageHero>
+  const selection = SELECTION.map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter(Boolean)
 
-      <section className="section-shell">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="section-title">Les équipements, en photos</h2>
-            <p className="section-subtitle">Les modèles que nous livrons réellement — fiche détaillée pour chacun, devis sur mesure.</p>
-          </div>
-          <Link to="/produits" className="btn-secondary">Tout le catalogue</Link>
+  return (
+    <main>
+      {/* En-tête */}
+      <section className="container-page border-b border-slate-200 pb-10 pt-12">
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">AfriSmile · Dakar</p>
+        <h1 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold leading-tight text-slate-900 md:text-[2.6rem]">
+          Matériel dentaire pour les cabinets du Sénégal et d’Afrique de l’Ouest
+        </h1>
+        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 md:text-base">
+          Unités dentaires, autoclaves, mobilier de cabinet et consommables. Nous livrons, installons et assurons le
+          suivi après la mise en service. Le catalogue ne présente que le matériel que nous fournissons réellement, avec
+          ses photos.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
+          <Link to="/produits" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+            Voir le catalogue →
+          </Link>
+          <Link to="/devis-materiel-dentaire" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+            Demander un devis
+          </Link>
+          <a
+            href="https://wa.me/221784389393"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline"
+          >
+            WhatsApp
+          </a>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {['m8-pro', 'm9-plus', 'm2-plus', 'autoclave-mona-lcd'].map((slug) => {
-            const produit = PRODUCTS.find((p) => p.slug === slug)
-            if (!produit) return null
+      </section>
+
+      {/* Catalogue : liste de catégories */}
+      <section className="container-page py-11">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Le catalogue</h2>
+          <Link to="/produits" className="text-sm text-slate-500 underline-offset-4 hover:text-brand-blue hover:underline">
+            {PRODUCTS.length} références
+          </Link>
+        </div>
+        <ul className="mt-4 border-y border-slate-200">
+          {CATEGORIES.map((categorie) => {
+            const nombre = produitsDeCategorie(categorie.slug).length
             return (
-              <Link
-                key={slug}
-                to={produitPathFor(produit)}
-                className="card-muted group flex flex-col overflow-hidden p-0 transition hover:border-brand"
-              >
-                <div className="flex aspect-square items-center justify-center bg-white p-3">
-                  <img
-                    src={produit.images[0].src}
-                    alt={produit.images[0].alt}
-                    loading="lazy"
-                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="border-t border-slate-100 p-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-brand">{produit.modele}</span>
-                  <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900">{produit.nom}</h3>
-                </div>
-              </Link>
+              <li key={categorie.slug} className="border-b border-slate-200 last:border-b-0">
+                <Link
+                  to={`/produits/${categorie.slug}`}
+                  className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
+                >
+                  <span className="min-w-0">
+                    <span className="text-[15px] font-semibold text-slate-900 group-hover:text-brand-blue">
+                      {categorie.nom}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-slate-500 md:mt-0 md:ml-3 md:inline">
+                      {categorie.accroche}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-xs tabular-nums text-slate-400">
+                    {nombre} réf. →
+                  </span>
+                </Link>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </section>
 
-      <section className="section-shell">
-        <div className="flex flex-wrap gap-2 text-sm">
-          <Link to="/devis-materiel-dentaire" className="btn-primary">Devis gratuit →</Link>
-          <Link to="/blog/devis-materiel-dentaire-senegal-comment-comparer-2026" className="btn-secondary">Comparer un devis</Link>
-          <Link to="/blog/materiel-cabinet-dentaire-complet-prix-senegal-2026" className="btn-secondary">Prix cabinet complet</Link>
-          <Link to="/blog/appareil-dentaire-prix-dakar-senegal-2026" className="btn-secondary">Prix appareil dentaire Dakar</Link>
-          <Link to="/materiel-dentaire-senegal" className="btn-secondary">Matériel dentaire Sénégal</Link>
-          <Link to="/equipement-dentaire-dakar" className="btn-secondary">Équipement dentaire Dakar</Link>
-          <Link to="/fauteuil-dentaire-senegal" className="btn-secondary">Fauteuil dentaire Sénégal</Link>
-          <Link to="/autoclave-dentaire-classe-b-senegal" className="btn-secondary">Autoclave Classe B Sénégal</Link>
-          <Link to="/scanner-intra-oral-senegal" className="btn-secondary">Scanner intra-oral Sénégal</Link>
-          <Link to="/materiel-dentaire-cameroun" className="btn-secondary">Matériel dentaire Cameroun</Link>
-          <Link to="/materiel-dentaire-ghana" className="btn-secondary">Matériel dentaire Ghana</Link>
-          <Link to="/materiel-dentaire-nigeria" className="btn-secondary">Matériel dentaire Nigeria</Link>
-          <Link to="/materiel-dentaire-cote-divoire" className="btn-secondary">Matériel dentaire Côte d’Ivoire</Link>
-          <Link to="/materiel-dentaire-mali" className="btn-secondary">Matériel dentaire Mali</Link>
-          <Link to="/materiel-dentaire-burkina-faso" className="btn-secondary">Matériel dentaire Burkina Faso</Link>
-          <Link to="/materiel-dentaire-mauritanie" className="btn-secondary">Matériel dentaire Mauritanie</Link>
-          <Link to="/materiel-dentaire-niger" className="btn-secondary">Matériel dentaire Niger</Link>
-          <Link to="/materiel-dentaire-guinee-bissau" className="btn-secondary">Matériel dentaire Guinée-Bissau</Link>
-        </div>
-      </section>
-
-      <section className="section-shell">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="section-title">AfriSmile en Afrique de l’Ouest</h2>
-            <p className="section-subtitle">Retrouvez nos pages dédiées par pays pour comparer plus facilement les prix, les équipements et les solutions d’installation.</p>
-          </div>
-          <Link to="/contact" className="btn-primary">Recevoir un devis pour votre pays</Link>
-        </div>
-        <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {westAfricaMarkets.map((market) => (
-            <Link key={market.to} to={market.to} className="card-muted text-sm font-semibold text-brand-dark transition hover:border-brand-cyan hover:text-brand-cyan">
-              {market.label}
+      {/* Sélection de matériel */}
+      <section className="container-page pb-12">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+          {selection.map((produit) => (
+            <Link key={produit.slug} to={produitPathFor(produit)} className="group">
+              <div className="flex aspect-[4/3] items-center justify-center bg-slate-50">
+                <img
+                  src={produit.images[0].src}
+                  alt={produit.images[0].alt}
+                  loading="lazy"
+                  className="h-full w-full object-contain p-3 transition duration-300 group-hover:scale-[1.02]"
+                />
+              </div>
+              <p className="mt-3 text-[11px] font-medium uppercase tracking-wide text-slate-500">{produit.modele}</p>
+              <p className="mt-1 text-sm font-medium leading-snug text-slate-900 group-hover:text-brand-blue">
+                {produit.nom}
+              </p>
             </Link>
           ))}
         </div>
-        <div className="mt-4 rounded-2xl border border-brand-cyan/20 bg-brand-light/60 p-4 text-sm text-slate-700">
-          <strong>Avant de commander :</strong> comparez le prix global, la livraison, la disponibilité des pièces et l’aide prévue après l’installation.
+      </section>
+
+      {/* Ce que nous faisons */}
+      <section className="border-y border-slate-200 bg-slate-50/70">
+        <div className="container-page grid gap-8 py-11 md:grid-cols-3">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Livraison</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              Départ atelier, dédouanement et acheminement vers Dakar, Abidjan, Bamako, Ouagadougou, Douala ou Lomé. Le
+              devis précise le délai et le lieu de livraison.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Installation</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              Montage de l’unité, raccordements, mise en service de l’autoclave et vérification des réglages avec votre
+              équipe, dans le cabinet.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Après la mise en service</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              Pièces détachées, consommables et assistance technique. Nous restons l’interlocuteur unique du matériel
+              que nous avons livré.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="section-shell">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="section-title">Guides utiles pour choisir votre matériel dentaire</h2>
-            <p className="section-subtitle">Des contenus pratiques pour comparer un devis, estimer le budget d’un cabinet et préparer un achat plus sereinement.</p>
-          </div>
-          <Link to="/blog" className="btn-secondary">Tous les guides</Link>
+      {/* Guides */}
+      <section className="container-page py-11">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Guides</h2>
+          <Link to="/blog" className="text-sm text-slate-500 underline-offset-4 hover:text-brand-blue hover:underline">
+            Tous les articles
+          </Link>
         </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {prioritySeoPosts.map((post) => (
-            <article key={post.id} className="card p-5">
-              <Link to={`/blog/${post.slug}`} className="block">
-                <h3 className="font-heading text-xl font-bold text-brand-dark transition hover:text-brand-blue">{post.title}</h3>
+        <ul className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
+          {GUIDES.map((post) => (
+            <li key={post.id}>
+              <Link to={`/blog/${post.slug}`} className="group block py-4">
+                <p className="text-[15px] font-medium text-slate-900 group-hover:text-brand-blue">{post.title}</p>
+                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
               </Link>
-              <p className="mt-2 text-sm text-slate-600">{post.excerpt}</p>
-              <Link to={`/blog/${post.slug}`} className="mt-4 inline-flex text-sm font-semibold text-brand-blue transition hover:text-brand-cyan">Lire le guide →</Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="section-shell">
-          <h2 className="section-title">Pourquoi les cabinets choisissent AfriSmile</h2>
-          <p className="section-subtitle">Une approche simple et fiable pour acheter le bon matériel, l’installer correctement et démarrer sereinement.</p>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {trustSignals.map((signal) => (
-              <article key={signal} className="card-muted">
-                <p className="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark"><CheckCircle2 size={16} className="text-brand-cyan" /> {signal}</p>
-                <p className="mt-1 text-sm text-slate-600">Un interlocuteur unique, des réponses claires et un accompagnement concret à chaque étape.</p>
-              </article>
-            ))}
-          </div>
-        </div>
-        <PromoBanner />
-      </section>
-
-      <section className="section-shell">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      {/* Marchés + contact */}
+      <section className="container-page border-t border-slate-200 py-11">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_0.6fr]">
           <div>
-            <h2 className="section-title">Le catalogue, par catégorie</h2>
-            <p className="section-subtitle">Unités dentaires complètes, autoclaves et mobilier — les références que nous livrons et installons.</p>
-          </div>
-          <Link to="/produits" className="btn-secondary">Tout le catalogue</Link>
-        </div>
-        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {categories.map((cat) => (
-            <article key={cat.key} className="card p-5">
-              <h3 className="font-heading text-xl font-bold text-brand-dark">{cat.name}</h3>
-              <p className="mt-2 text-sm text-slate-600">{cat.tagline}</p>
-              <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-brand-cyan">
-                  {cat.products.length} référence{cat.products.length > 1 ? 's' : ''}
-                </span>
+            <h2 className="font-heading text-xl font-bold text-slate-900">Où nous livrons</h2>
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
+              {MARCHES.map((marche) => (
                 <Link
-                  className="text-sm font-semibold text-brand-blue transition hover:text-brand-cyan"
-                  to={`/produits/${cat.slug}`}
+                  key={marche.to}
+                  to={marche.to}
+                  className="underline-offset-4 hover:text-brand-blue hover:underline"
                 >
-                  Explorer →
+                  {marche.label}
                 </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="grid gap-8 lg:grid-cols-2">
-        <div className="min-w-0">
-          <QuoteForm />
-        </div>
-        <div className="min-w-0">
-          <ChairComparator />
-        </div>
-      </section>
-
-      <section className="section-shell">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="section-title">Gammes et fabricants</h2>
-            <p className="section-subtitle">Les lignes de modèles que nous distribuons, avec leurs finitions et leurs configurations.</p>
+              ))}
+            </p>
           </div>
-          <Link to="/marques" className="btn-secondary">Voir les gammes</Link>
-        </div>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {brands.map((brand) => (
-            <span key={brand} className="chip">{brand}</span>
-          ))}
+          <div>
+            <h2 className="font-heading text-xl font-bold text-slate-900">Nous écrire</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              Décrivez votre cabinet et le matériel recherché : nous répondons par un devis détaillé, sans engagement.
+            </p>
+            <Link
+              to="/devis-materiel-dentaire"
+              className="mt-3 inline-block text-sm font-semibold text-brand-blue underline-offset-4 hover:underline"
+            >
+              Demander un devis →
+            </Link>
+          </div>
         </div>
       </section>
     </main>

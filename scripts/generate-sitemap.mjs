@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { blogPosts } from '../src/data/siteData.js'
 import { getAllGeoPages, geoSeoForPath } from '../src/data/geoData.js'
 import { getAllPrixPages, prixSeoForPath } from '../src/data/geoPrix.js'
+import { getAllCataloguePages, catalogSeoForPath } from '../src/data/catalog.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -43,6 +44,7 @@ const contentDate = (relativePath) => {
 const staticLastmod = contentDate('src/data/seoData.js')
 const geoLastmod = contentDate('src/data/geoData.js')
 const prixLastmod = contentDate('src/data/geoPrix.js')
+const catalogLastmod = contentDate('src/data/catalog.js')
 
 /**
  * Chemins consolidés (présents en `source` des redirects de vercel.json).
@@ -115,12 +117,29 @@ const prixRoutes = getAllPrixPages().map((page) => {
   }
 })
 
+// Catalogue : une dernière modification du fichier catalogue vaut pour toutes les fiches
+// (les photos et les textes produits y sont décrits ensemble).
+const catalogRoutes = getAllCataloguePages()
+  // /produits est déjà déclaré dans les routes statiques : on ne le duplique pas.
+  .filter((page) => page.family !== 'catalogue')
+  .map((page) => {
+  const seo = catalogSeoForPath(page.path)
+  const priority = page.family === 'produit' ? 0.85 : page.family === 'categorie' ? 0.8 : 0.9
+  return {
+    path: page.path,
+    changefreq: page.family === 'produit' ? 'monthly' : 'weekly',
+    priority,
+    seo,
+  }
+})
+
 const routes = [
   // Familles ancrées sur la date de leur module source (jamais sur la date du build)
   ...staticRoutes.map((route) => ({ ...route, lastmod: staticLastmod })),
   ...blogRoutes.map((route) => ({ ...route, lastmod: route.lastmod || staticLastmod })),
   ...geoRoutes.map((route) => ({ ...route, lastmod: geoLastmod })),
   ...prixRoutes.map((route) => ({ ...route, lastmod: prixLastmod })),
+  ...catalogRoutes.map((route) => ({ ...route, lastmod: catalogLastmod })),
 ]
   // Une URL consolidée (301/308 dans vercel.json) ne doit jamais figurer dans le
   // sitemap : Google la compte comme « page avec redirection » et consomme du

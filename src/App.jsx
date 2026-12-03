@@ -4,7 +4,8 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
 import HomePage from './pages/HomePage'
-import ProductsPage from './pages/ProductsPage'
+import CataloguePage from './pages/CataloguePage'
+import ProduitPage from './pages/ProduitPage'
 import SolutionsPage from './pages/SolutionsPage'
 import BrandsPage from './pages/BrandsPage'
 import BlogPage from './pages/BlogPage'
@@ -38,6 +39,7 @@ const GeoLandingPage = lazy(() => import('./pages/GeoLandingPage'))
 const PrixLandingPage = lazy(() => import('./pages/PrixLandingPage'))
 import { blogPosts } from './data/siteData'
 import { SITE_ORIGIN, getSeoForPath } from './data/seoData'
+import { catalogSeoForPath, getCataloguePage } from './data/catalog'
 
 const pathLabels = {
   produits: 'Produits',
@@ -268,6 +270,21 @@ function SeoHandler() {
 
     const pathname = location.pathname
 
+    if (pathname === '/produits' || pathname.startsWith('/produits/')) {
+      const seo = catalogSeoForPath(pathname)
+      if (seo) {
+        const cataloguePage = getCataloguePage(pathname)
+        const names = {}
+        if (cataloguePage?.categorie) names[cataloguePage.categorie.slug] = cataloguePage.categorie.nom
+        if (cataloguePage?.produit) names[cataloguePage.produit.slug] = cataloguePage.produit.nom
+        applyHead(seo, names)
+      } else {
+        // catégorie ou produit inexistant : jamais d'indexation d'une page vide
+        applyHead({ ...getSeoForPath(pathname), robots: 'noindex,follow' })
+      }
+      return
+    }
+
     if (pathname === '/prix' || pathname === '/villes' || pathname.startsWith('/prix/') || pathname.startsWith('/villes/')) {
       let cancelledPrix = false
       import('./data/geoPrix.js')
@@ -346,7 +363,9 @@ export default function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-        <Route path="/produits" element={<ProductsPage />} />
+        <Route path="/produits" element={<CataloguePage />} />
+        <Route path="/produits/:categorie" element={<CataloguePage />} />
+        <Route path="/produits/:categorie/:produitSlug" element={<ProduitPage />} />
         <Route path="/solutions-cabinets" element={<SolutionsPage />} />
         <Route path="/service-technique" element={<ServiceTechniquePage />} />
         <Route path="/modeles-achat" element={<ModelesAchatPage />} />

@@ -1,51 +1,24 @@
-export const categories = [
-  {
-    key: 'fauteuils',
-    name: 'Fauteuils dentaires',
-    products: [
-      { id: 'f1', name: 'KaVo Dental', price: 'Sur devis', specs: { moteur: 'Électrique silencieux', lampe: 'LED clinique', memo: 'Positions mémoire selon configuration' } },
-      { id: 'f2', name: 'Stern Weber', price: 'Sur devis', specs: { moteur: 'Électrique haute précision', lampe: 'LED intégrée', memo: 'Configuration modulaire' } },
-    ],
-  },
-  {
-    key: 'consommables',
-    name: 'Consommables',
-    products: [
-      { id: 'c1', name: 'Gants nitrile médicaux', price: 'Sur devis' },
-      { id: 'c2', name: 'Aiguilles anesthésie', price: 'Sur devis' },
-      { id: 'c3', name: 'Bavettes patient premium', price: 'Sur devis' },
-    ],
-  },
-  {
-    key: 'instruments',
-    name: 'Instruments',
-    products: [
-      { id: 'i1', name: 'NSK Turbine Ti-Max', price: 'Sur devis' },
-      { id: 'i2', name: 'Mani Kit endodontie', price: 'Sur devis' },
-      { id: 'i3', name: 'Dentsply Sondes diagnostics', price: 'Sur devis' },
-    ],
-  },
-  {
-    key: 'sterilisation',
-    name: 'Stérilisation',
-    products: [
-      { id: 's1', name: 'Autoclave classe B 18L', price: 'Sur devis' },
-      { id: 's2', name: 'Sachets de stérilisation', price: 'Sur devis' },
-      { id: 's3', name: 'Bacs ultrasons pro', price: 'Sur devis' },
-    ],
-  },
-  {
-    key: 'radiologie',
-    name: 'Radiologie',
-    products: [
-      { id: 'r1', name: 'Capteur RVG HD', price: 'Sur devis' },
-      { id: 'r2', name: 'Générateur RX mural', price: 'Sur devis' },
-      { id: 'r3', name: 'Tablier plombé confort', price: 'Sur devis' },
-    ],
-  },
-]
+// Catégories et gammes exposées sur le site : dérivées du catalogue réel (src/data/catalog.js).
+// Les anciennes références fictives (KaVo, Stern Weber, NSK, Dentsply, Mani…) ont été retirées :
+// seuls les modèles réellement proposés sont affichés.
+import { CATEGORIES, produitsDeCategorie } from './catalog.js'
 
-export const brands = ['KaVo Dental', 'Stern Weber', 'NSK', 'Dentsply', 'Mani']
+export const categories = CATEGORIES.map((categorie) => ({
+  key: categorie.slug,
+  slug: categorie.slug,
+  name: categorie.nom,
+  tagline: categorie.accroche,
+  products: produitsDeCategorie(categorie.slug).map((produit) => ({
+    id: produit.slug,
+    name: produit.nom,
+    modele: produit.modele,
+    price: 'Sur devis',
+    image: produit.images[0].src,
+    specs: Object.fromEntries(produit.specs.map((spec) => [spec.label, spec.value])),
+  })),
+}))
+
+export const brands = ['Gamme M1', 'Gamme M2+', 'Gamme M8+ PRO', 'Gamme M9+', 'Série C1', 'ESCO MONA']
 
 const allBlogPosts = [
   {

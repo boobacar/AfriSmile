@@ -5,6 +5,7 @@ import QuoteForm from '../components/QuoteForm'
 import ChairComparator from '../components/ChairComparator'
 import PageHero from '../components/PageHero'
 import { blogPosts, brands, categories } from '../data/siteData'
+import { PRODUCTS, produitPathFor } from '../data/catalog'
 
 const trustSignals = ['Livraison & installation', 'Assistance rapide', 'Formation de votre équipe', 'Conseils avant achat']
 const prioritySeoSlugs = [
@@ -33,12 +34,48 @@ export default function HomePage() {
       <PageHero
         eyebrow="Distributeur dentaire professionnel"
         title="Matériel dentaire au Sénégal pour équiper votre cabinet avec confiance"
-        subtitle="AfriSmile accompagne les cabinets dentaires au Sénégal et en Afrique de l’Ouest avec des devis rapides, des prix clairs, l’installation et une assistance fiable après la mise en service."
+        subtitle="AfriSmile accompagne les cabinets dentaires au Sénégal et en Afrique de l’Ouest avec des devis rapides et détaillés, l’installation et une assistance fiable après la mise en service."
         image="/assets/page-home.jpg"
         chips={['Sénégal + Afrique de l’Ouest', 'Devis personnalisés sous 24h', 'Installation et suivi complet']}
       >
         <Link to="/produits" className="btn-primary">Voir le catalogue</Link>
       </PageHero>
+
+      <section className="section-shell">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="section-title">Les équipements, en photos</h2>
+            <p className="section-subtitle">Les modèles que nous livrons réellement — fiche détaillée pour chacun, devis sur mesure.</p>
+          </div>
+          <Link to="/produits" className="btn-secondary">Tout le catalogue</Link>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {['m8-pro', 'm9-plus', 'm2-plus', 'autoclave-mona-lcd'].map((slug) => {
+            const produit = PRODUCTS.find((p) => p.slug === slug)
+            if (!produit) return null
+            return (
+              <Link
+                key={slug}
+                to={produitPathFor(produit)}
+                className="card-muted group flex flex-col overflow-hidden p-0 transition hover:border-brand"
+              >
+                <div className="flex aspect-square items-center justify-center bg-white p-3">
+                  <img
+                    src={produit.images[0].src}
+                    alt={produit.images[0].alt}
+                    loading="lazy"
+                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="border-t border-slate-100 p-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-brand">{produit.modele}</span>
+                  <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900">{produit.nom}</h3>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
 
       <section className="section-shell">
         <div className="flex flex-wrap gap-2 text-sm">
@@ -123,8 +160,8 @@ export default function HomePage() {
       <section className="section-shell">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="section-title">Catégories à fort volume</h2>
-            <p className="section-subtitle">Une sélection lisible pour comparer rapidement les gammes et finaliser votre shortlist.</p>
+            <h2 className="section-title">Le catalogue, par catégorie</h2>
+            <p className="section-subtitle">Unités dentaires complètes, autoclaves et mobilier — les références que nous livrons et installons.</p>
           </div>
           <Link to="/produits" className="btn-secondary">Tout le catalogue</Link>
         </div>
@@ -132,10 +169,17 @@ export default function HomePage() {
           {categories.map((cat) => (
             <article key={cat.key} className="card p-5">
               <h3 className="font-heading text-xl font-bold text-brand-dark">{cat.name}</h3>
-              <p className="mt-2 text-sm text-slate-600">{cat.products[0]?.name} et une gamme complète pour cabinets urbains et régionaux.</p>
+              <p className="mt-2 text-sm text-slate-600">{cat.tagline}</p>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-brand-cyan">{cat.products.length} références</span>
-                <Link className="text-sm font-semibold text-brand-blue transition hover:text-brand-cyan" to="/produits">Explorer →</Link>
+                <span className="text-xs font-semibold uppercase tracking-wide text-brand-cyan">
+                  {cat.products.length} référence{cat.products.length > 1 ? 's' : ''}
+                </span>
+                <Link
+                  className="text-sm font-semibold text-brand-blue transition hover:text-brand-cyan"
+                  to={`/produits/${cat.slug}`}
+                >
+                  Explorer →
+                </Link>
               </div>
             </article>
           ))}
@@ -154,10 +198,10 @@ export default function HomePage() {
       <section className="section-shell">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="section-title">Marques partenaires</h2>
-            <p className="section-subtitle">Des fabricants reconnus pour la qualité, la durabilité et la disponibilité des pièces.</p>
+            <h2 className="section-title">Gammes et fabricants</h2>
+            <p className="section-subtitle">Les lignes de modèles que nous distribuons, avec leurs finitions et leurs configurations.</p>
           </div>
-          <Link to="/marques" className="btn-secondary">Voir toutes les marques</Link>
+          <Link to="/marques" className="btn-secondary">Voir les gammes</Link>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
           {brands.map((brand) => (

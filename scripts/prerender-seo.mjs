@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { getSeoForPath, SITE_ORIGIN } from '../src/data/seoData.js'
 import { geoSeoForPath } from '../src/data/geoData.js'
 import { prixSeoForPath } from '../src/data/geoPrix.js'
+import { catalogSeoForPath, getCataloguePage, productJsonLd } from '../src/data/catalog.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -37,7 +38,7 @@ const routeOutputPaths = (routePath) => {
 }
 
 const applySeoHead = (html, routePath) => {
-  const seo = prixSeoForPath(routePath) || geoSeoForPath(routePath) || getSeoForPath(routePath)
+  const seo = catalogSeoForPath(routePath) || prixSeoForPath(routePath) || geoSeoForPath(routePath) || getSeoForPath(routePath)
   const title = escapeHtml(seo.title)
   const description = escapeHtml(seo.description)
   const canonicalUrl = escapeHtml(seo.canonicalUrl)
@@ -58,6 +59,15 @@ const applySeoHead = (html, routePath) => {
   next = writeTag(next, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
   next = writeTag(next, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
   next = writeTag(next, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${socialImageUrl}" />`)
+
+  // Fiche produit : le JSON-LD Product est écrit dans le HTML, pas seulement injecté côté client.
+  const cataloguePage = getCataloguePage(routePath)
+  if (cataloguePage?.family === 'produit') {
+    const json = JSON.stringify(productJsonLd(cataloguePage.produit)).replace(/</g, '\\u003c')
+    if (!next.includes('id="jsonld-product"')) {
+      next = next.replace('</head>', `  <script type="application/ld+json" id="jsonld-product">${json}</script>\n</head>`)
+    }
+  }
   return next
 }
 

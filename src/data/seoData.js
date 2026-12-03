@@ -34,9 +34,9 @@ export const seoPages = {
     imagePath: '/assets/page-products.jpg',
   },
   '/marques': {
-    title: 'Marques dentaires Sénégal : KaVo, NSK, Stern Weber | AfriSmile',
+    title: 'Gammes d’unités dentaires et autoclaves | AfriSmile',
     description:
-      'Découvrez les marques dentaires distribuées par AfriSmile au Sénégal: fauteuils, instruments, stérilisation, imagerie et pièces disponibles.',
+      'Les gammes que nous distribuons : unités dentaires M1, M2+, M8+ PRO, M9+, série C1 et autoclaves MONA-LCD. Fiches, photos réelles et devis.',
     imagePath: '/assets/page-brands.jpg',
   },
   '/a-propos': {

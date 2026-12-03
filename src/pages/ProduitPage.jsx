@@ -78,6 +78,7 @@ export default function ProduitPage() {
   return (
     <>
       <Breadcrumbs
+        className="container-page pt-6"
         items={[
           { label: 'Accueil', to: '/' },
           { label: 'Catalogue', to: cataloguePath },

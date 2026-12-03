@@ -1,5 +1,4 @@
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import PageHero from '../components/PageHero'
 import Breadcrumbs from '../components/Breadcrumbs'
 import {
   CATEGORIES,
@@ -87,17 +86,25 @@ export default function CataloguePage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Accueil', to: '/' }, { label: 'Catalogue', to: cataloguePath }, ...(categorie ? [{ label: categorie.nom }] : [])]} />
-
-      <PageHero
-        eyebrow="Catalogue"
-        title={estCategorie ? categorie.nom : 'Le matériel que nous livrons'}
-        subtitle={
-          estCategorie
-            ? categorie.accroche
-            : 'Unités dentaires complètes, autoclaves de table et mobilier de cabinet. Photos réelles, fiches détaillées, prix sur devis.'
-        }
-      />
+      <div className="container-page pt-6">
+        <Breadcrumbs
+          items={[
+            { label: 'Accueil', to: '/' },
+            { label: 'Catalogue', to: cataloguePath },
+            ...(categorie ? [{ label: categorie.nom }] : []),
+          ]}
+        />
+        <header className="mt-5 max-w-3xl">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight text-slate-900 md:text-4xl">
+            {estCategorie ? categorie.nom : 'Le matériel que nous livrons'}
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">
+            {estCategorie
+              ? categorie.description
+              : 'Unités dentaires complètes, autoclaves de table et mobilier de cabinet. Photos réelles, fiches détaillées, prix sur devis.'}
+          </p>
+        </header>
+      </div>
 
       <div className="container-page grid gap-8 py-10 lg:grid-cols-[220px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -120,10 +127,7 @@ export default function CataloguePage() {
 
         <div>
           {estCategorie ? (
-            <>
-              <p className="mb-6 max-w-2xl text-sm leading-relaxed text-slate-600">{categorie.description}</p>
-              <Grille produits={produits} />
-            </>
+            <Grille produits={produits} />
           ) : (
             <div className="space-y-12">
               {CATEGORIES.map((c) => (

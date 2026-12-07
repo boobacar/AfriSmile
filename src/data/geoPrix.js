@@ -772,8 +772,11 @@ let _pageByPath = null
 // Boucle GSC hebdomadaire : overrides de title/description par chemin exact (/prix/<soin>-<pays>)
 // Les champs absents conservent le template PRIX_SOINS.
 export const PRIX_TITLE_OVERRIDES = {
+  // Boucle GSC 07/12/2026 : title à 65 caractères, donc tronqué en SERP (la fin « tarifs FCFA »
+  // disparaissait). Mesure 28 j (07/11→04/12) : 133 imp, 1 clic, pos 7,2, dont « détartrage dentaire
+  // prix abidjan » 43 imp pos 6,5. La phrase mesurée reste en tête, « carie » passe dans la description.
   '/prix/soins-dentaires-courants-cote-divoire': {
-    title: 'Détartrage dentaire prix Abidjan : plombage, carie et tarifs FCFA',
+    title: 'Détartrage dentaire prix Abidjan : plombage et tarifs FCFA',
     description:
       'Détartrage, plombage, traitement de carie, extraction : à Abidjan, le prix d’un soin dépend de l’acte, des radiographies et des séances. Ce qu’un devis doit inclure.',
   },
@@ -852,8 +855,11 @@ export const PRIX_TITLE_OVERRIDES = {
   // requête réelle n’apparaît pas en tête. La page pays Côte d’Ivoire garde « détartrage dentaire
   // prix Abidjan » : la page ville prend l’intention « cabinet dentaire / dentiste à Abidjan » (20 imp,
   // pos 8,6, 0 clic) pour ne pas se battre sur le même snippet.
+  // Boucle GSC 07/12/2026 : ce title faisait 70 caractères (tronqué : « tarifs dentiste en FCFA »
+  // coupé). Mesure 28 j (07/11→04/12) : 55 imp, 0 clic, pos 8,1, « cabinet dentaire abidjan prix »
+  // 37 imp pos 8,1. Ramené à 51 caractères, même intention, même tête de phrase.
   '/prix/soins-dentaires-courants-abidjan': {
-    title: 'Cabinet dentaire à Abidjan : prix des soins et tarifs dentiste en FCFA',
+    title: 'Cabinet dentaire à Abidjan : prix des soins en FCFA',
     description:
       'Combien facture un cabinet dentaire à Abidjan ? Détartrage, plombage, extraction : le tarif dépend de l’acte, des radiographies et du nombre de séances.',
   },

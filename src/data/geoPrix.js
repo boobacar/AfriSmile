@@ -623,7 +623,7 @@ function buildPrixCityPage(soin, ville, country) {
     breadcrumbName: `Prix ${soin.titleName} à ${ville.name}`,
     flag: country.flag,
     h1: `Prix ${ARTICLE_CONTRACTE[soin.article] || soin.article} ${soin.name} à ${ville.name} : ce qui fait varier le tarif`,
-    title: `Prix ${soin.titleName} à ${ville.name} : tarifs ${country.currency} et devis | AfriSmile`,
+    title: `Prix ${soin.titleName} ${vars.aVille} : ${country.currency} et devis`,
     description: `Combien ${soin.article === 'des' ? 'coûtent' : 'coûte'} ${soin.article} ${soin.name} à ${ville.name} (${country.name}) ? Comprenez les tarifs ${country.currency}, le contenu d’un devis et les points à vérifier.`,
     lead: `${ville.note} ${tpl(soin.leadTpl, vars)}`,
     quickAnswer: tpl(soin.qaTpl, vars),
@@ -834,9 +834,9 @@ export const PRIX_TITLE_OVERRIDES = {
       'Couronne, bridge ou dentier : à Abidjan, le prix dépend des dents concernées, du laboratoire et des essayages. Les postes qu’un devis doit détailler en FCFA.',
   },
   '/prix/soins-dentaires-courants-cameroun': {
-    title: 'Prix des soins dentaires au Cameroun : détartrage, carie, extraction',
+    title: 'Soins dentaires au Cameroun : prix détartrage, plombage, FCFA',
     description:
-      'Détartrage, traitement de carie, extraction : au Cameroun, le tarif dépend de l’acte, des radiographies et du nombre de séances. Ce qu’un devis doit inclure.',
+      'Détartrage, plombage, carie, extraction : au Cameroun, le tarif dépend de l’acte, des radiographies et des séances. Ce qu’un devis doit inclure.',
   },
   // Boucle GSC 30/11/2026 : title à 68 caractères (tronqué en SERP) et « blanchiment dentaire
   // abidjan prix » (10 imp) se partageait entre cette page pays et /prix/blanchiment-dentaire-abidjan
@@ -942,6 +942,15 @@ export const PRIX_TITLE_OVERRIDES = {
     title: 'Appareil dentaire à Douala : prix des bagues et gouttières en FCFA',
     description:
       'Bagues métalliques, céramiques ou gouttières transparentes : à Douala, le prix dépend du type d’appareil, du bilan initial et du nombre de contrôles.',
+  },
+  // Boucle GSC 07/12/2026 : page jamais retitrée, 116 imp / 1 clic / 0,86 % à la position 7,2 sur
+  // 28 jours, et un title de gabarit à 76 caractères (tronqué en SERP). Sa requête principale,
+  // « aligneurs transparents abidjan » (33 imp), ne figurait ni dans le title ni dans la description :
+  // le gabarit ne parlait que de « gouttières FCFA » en Côte d’Ivoire.
+  '/prix/aligneurs-dentaires-cote-divoire': {
+    title: 'Aligneurs transparents Abidjan : prix des gouttières en FCFA',
+    description:
+      'Aligneurs transparents à Abidjan : ce qui fait varier le prix des gouttières (nombre d’étapes, contrôles, finition), ce qu’un devis doit détailler en FCFA.',
   },
 }
 

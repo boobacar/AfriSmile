@@ -1229,6 +1229,13 @@ export const GEO_TITLE_OVERRIDES = {
     description:
       'Gants d’examen nitrile et latex au Cameroun : devis sous 24 h à Douala, tarifs de gros et livraison. Confort et conformité avec AfriSmile.',
   },
+  // Boucle GSC 07/12/2026 : hub pays à 107 imp / 1 clic (0,93 %) à la position 8,1 sur 28 jours,
+  // avec un title de gabarit à 68 caractères dont la fin (« devis Douala | AfriSmile ») est coupée
+  // en SERP. La version courte garde la phrase « fournisseur matériel dentaire au Cameroun » telle
+  // qu’elle est indexée et rend visible l’offre (devis) et la capitale.
+  '/pays/cameroun': {
+    title: 'Fournisseur matériel dentaire au Cameroun : devis à Douala',
+  },
 }
 
 let _allPages = null

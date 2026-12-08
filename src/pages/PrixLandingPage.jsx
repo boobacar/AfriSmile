@@ -1,49 +1,52 @@
 import { Link, useLocation } from 'react-router-dom'
-import PageHero from '../components/PageHero'
-import QuickAnswer from '../components/QuickAnswer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import Fold from '../components/Fold'
 import { getPrixPageByPath } from '../data/geoPrix'
 
-function FlagGrid({ items }) {
+// Même hiérarchie que les pages pays : une réponse, ce qui fait le prix,
+// puis le reste replié. Les liens et les textes restent dans le HTML.
+
+function LienGrille({ items, colonnes = 3 }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+    <ul
+      className={`grid gap-x-6 gap-y-1.5 text-sm ${
+        colonnes === 2 ? 'sm:grid-cols-2' : colonnes === 4 ? 'sm:grid-cols-2 md:grid-cols-4' : 'sm:grid-cols-2 md:grid-cols-3'
+      }`}
+    >
       {items.map((item) => (
-        <Link
-          key={item.path}
-          to={item.path}
-          className="card-muted flex items-center gap-2 p-3 transition hover:border-brand"
-        >
-          <img src={item.flag} alt={`Drapeau ${item.name}`} className="h-4 w-6 shrink-0 rounded-sm object-cover" loading="lazy" />
-          <span className="text-sm font-medium text-slate-800">{item.name}</span>
-        </Link>
+        <li key={item.path}>
+          <Link to={item.path} className="text-slate-700 underline-offset-4 hover:text-brand-blue hover:underline">
+            {item.label}
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
-function LinkChips({ items }) {
+function Points({ items }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <ul className="grid gap-1.5 text-sm text-slate-700 sm:grid-cols-2">
       {items.map((item) => (
-        <Link key={item.path} to={item.path} className="btn-secondary">
-          {item.label}
-        </Link>
+        <li key={item} className="flex gap-2">
+          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-400" />
+          {item}
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
-function CheckList({ title, subtitle, items }) {
+function Faq({ items }) {
   return (
-    <section className="section-shell">
-      <h2 className="section-title">{title}</h2>
-      {subtitle ? <p className="section-subtitle">{subtitle}</p> : null}
-      <ul className="mt-4 grid gap-3 text-sm text-slate-700 md:grid-cols-2">
-        {items.map((item) => (
-          <li key={item} className="card-muted">{item}</li>
-        ))}
-      </ul>
-    </section>
+    <dl className="space-y-4">
+      {items.map((item) => (
+        <div key={item.q}>
+          <dt className="text-sm font-semibold text-slate-900">{item.q}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-slate-600">{item.a}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -65,6 +68,7 @@ export default function PrixLandingPage() {
   const isPrixIndex = page.family === 'prix-index'
   const isVilleIndex = page.family === 'ville-index'
   const isIndex = isPrixIndex || isVilleIndex
+  const isPrix = !isVille && !isIndex
 
   const faqJsonLd = page.faq
     ? {
@@ -78,7 +82,7 @@ export default function PrixLandingPage() {
       }
     : null
 
-  const serviceJsonLd = {
+  const serviceJsonLd = page.iso ? {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: 'Fourniture, installation et maintenance de matériel dentaire',
@@ -89,215 +93,179 @@ export default function PrixLandingPage() {
       serviceUrl: 'https://www.afrismile.net/devis-materiel-dentaire',
       availableLanguage: ['fr'],
     },
-  }
+  } : null
 
   return (
-    <main className="container-page page-wrap space-y-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+    <main className="container-page pb-14">
+      {serviceJsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} /> : null}
       {faqJsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} /> : null}
 
-      <Breadcrumbs items={[{ label: 'Accueil', to: '/' }, { label: page.breadcrumbName }]} />
+      <div className="pt-6">
+        <Breadcrumbs items={[{ label: 'Accueil', to: '/' }, { label: page.breadcrumbName }]} />
+      </div>
 
-      <PageHero
-        eyebrow={
-          isVilleIndex
-            ? 'Villes desservies'
-            : isPrixIndex
-              ? 'Repères de prix'
-              : isVille
-                ? 'Matériel dentaire professionnel'
-                : 'Repères de prix et choix du praticien'
-        }
-        title={page.h1}
-        subtitle={page.lead}
-        image={page.flag}
-        chips={page.chips}
-      >
-        <Link to="/devis-materiel-dentaire" className="btn-primary">Obtenir un devis</Link>
-        <Link to="/produits" className="btn-secondary">Parcourir le catalogue</Link>
-      </PageHero>
+      {/* En-tête */}
+      <header className="max-w-3xl border-b border-slate-200 pb-8 pt-5">
+        <h1 className="font-heading text-3xl font-extrabold leading-tight text-slate-900 md:text-4xl">{page.h1}</h1>
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-700">{page.lead}</p>
+        {page.quickAnswer ? (
+          <p className="mt-3 border-l-2 border-slate-300 pl-3 text-sm leading-relaxed text-slate-600">
+            {page.quickAnswer}
+          </p>
+        ) : null}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <Link to="/devis-materiel-dentaire" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+            Demander un devis →
+          </Link>
+          <Link to="/produits" className="text-slate-600 underline-offset-4 hover:text-brand-blue hover:underline">
+            Voir le catalogue
+          </Link>
+        </div>
+      </header>
 
-      <QuickAnswer text={page.quickAnswer} />
-
+      {/* Index « prix » : soins puis villes */}
       {isPrixIndex && (
-        <section className="section-shell space-y-6">
-          <div>
-            <h2 className="section-title">Choisissez un soin, puis votre pays</h2>
-            <p className="section-subtitle">Chaque page détaille ce qui fait varier le tarif et ce qu’un devis doit contenir.</p>
-          </div>
-          {page.soinGroups.map((group) => (
-            <div key={group.name} className="card-muted">
-              <h3 className="font-semibold text-brand-dark">Prix {group.name}</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {group.links.map((link) => (
-                  <Link key={link.path} to={link.path} className="btn-secondary">
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
-      )}
-
-      {isPrixIndex && (page.cityGroups?.length ?? 0) > 0 && (
-        <section className="section-shell space-y-6">
-          <div>
-            <h2 className="section-title">Ou par ville</h2>
-            <p className="section-subtitle">Les mêmes repères de prix, dans les villes où la demande est la plus forte.</p>
-          </div>
-          {page.cityGroups.map((group) => (
-            <div key={group.name} className="card-muted">
-              <h3 className="font-semibold text-brand-dark">Prix {group.name}</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {group.links.map((link) => (
-                  <Link key={link.path} to={link.path} className="btn-secondary">
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
-      )}
-
-      {isVilleIndex && (
-        <section className="section-shell space-y-6">
-          <div>
-            <h2 className="section-title">Choisissez votre ville</h2>
-            <p className="section-subtitle">Livraison, installation et service après-vente ville par ville.</p>
-          </div>
-          {page.villeGroups.map((group) => (
-            <div key={group.name} className="card-muted">
-              <h3 className="font-semibold text-brand-dark flex items-center gap-2">
-                <img src={group.flag} alt={`Drapeau ${group.name}`} className="h-4 w-6 rounded-sm object-cover" loading="lazy" />
-                {group.name}
-              </h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {group.links.map((link) => (
-                  <Link key={link.path} to={link.path} className="btn-secondary">
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
-      )}
-
-      {!isVille && !isIndex && (
         <>
-          <CheckList
-            title="Ce qui fait varier le prix"
-            subtitle="Les mêmes soins peuvent afficher des écarts importants : voici les éléments qui expliquent réellement la différence."
-            items={page.priceFactors}
-          />
-          <CheckList
-            title="Ce qui est inclus dans un devis"
-            subtitle="Un devis comparable détaille chaque étape. Voici ce qu’il doit contenir."
-            items={page.features}
-          />
-          <CheckList
-            title="Points à vérifier avant de vous engager"
-            subtitle="Ces quatre questions évitent la plupart des mauvaises surprises après le devis."
-            items={page.verify}
-          />
-          <section className="section-shell border-l-4 border-l-brand-cyan">
-            <h2 className="section-title">À savoir sur AfriSmile</h2>
-            <p className="mt-2 text-sm text-slate-700">
-              AfriSmile n’est pas un cabinet dentaire et ne réalise pas de soins : pour un traitement, adressez-vous à un
-              chirurgien-dentiste. Nous équipons les cabinets et cliniques de la sous-région en fauteuils, stérilisation,
-              imagerie, instruments et consommables, avec installation et service après-vente.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/produits" className="btn-secondary">Voir les équipements</Link>
-              <Link to="/devis-materiel-dentaire" className="btn-secondary">Demander un devis d’équipement</Link>
+          <section className="border-b border-slate-200 py-8">
+            <h2 className="font-heading text-xl font-bold text-slate-900">Choisissez un soin, puis un pays</h2>
+            <div className="mt-4 space-y-5">
+              {page.soinGroups.map((group) => (
+                <div key={group.name}>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                    Prix {group.name}
+                  </p>
+                  <LienGrille items={group.links} colonnes={4} />
+                </div>
+              ))}
             </div>
           </section>
+          {(page.cityGroups?.length ?? 0) > 0 && (
+            <div className="py-2">
+              <Fold title="Les mêmes repères par ville" count={`${page.cityGroups.length} villes`}>
+                <div className="space-y-5">
+                  {page.cityGroups.map((group) => (
+                    <div key={group.name}>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                        Prix {group.name}
+                      </p>
+                      <LienGrille items={group.links} colonnes={4} />
+                    </div>
+                  ))}
+                </div>
+              </Fold>
+            </div>
+          )}
         </>
       )}
 
-      {isVille && (
-        <CheckList
-          title="Ce que nous livrons et installons"
-          subtitle="Un projet d’équipement complet, du choix du matériel à la mise en service."
-          items={page.features}
-        />
-      )}
-
-      {!isVille && page.relatedCountries.length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">Le même sujet dans les autres pays</h2>
-          <p className="section-subtitle">Repères de prix et conseils, pays par pays.</p>
-          <div className="mt-4">
-            <FlagGrid items={page.relatedCountries} />
-          </div>
-        </section>
-      )}
-
-      {isVille && page.relatedCountries.length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">Autres pays desservis</h2>
-          <div className="mt-4">
-            <FlagGrid items={page.relatedCountries} />
-          </div>
-        </section>
-      )}
-
-      <section className="section-shell">
-        <h2 className="section-title">Pour aller plus loin</h2>
-        <div className="mt-4">
-          <LinkChips items={page.relatedPages} />
-        </div>
-      </section>
-
-      {(page.relatedPrix || []).length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">Repères de prix à {page.breadcrumbName.replace('Matériel dentaire à ', '')}</h2>
-          <div className="mt-4">
-            <LinkChips items={page.relatedPrix} />
-          </div>
-        </section>
-      )}
-
-      {(page.relatedVilles || []).length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">{isVille ? 'Autres villes desservies' : 'Villes desservies dans ce pays'}</h2>
-          <div className="mt-4">
-            <LinkChips items={page.relatedVilles} />
-          </div>
-        </section>
-      )}
-
-      {page.articles.length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">Guides et conseils</h2>
-          <div className="mt-4">
-            <LinkChips items={page.articles} />
-          </div>
-        </section>
-      )}
-
-      {page.faq && (
-        <section className="section-shell">
-          <h2 className="section-title">Questions fréquentes</h2>
-          <div className="mt-4 grid gap-3">
-            {page.faq.map((item) => (
-              <article key={item.q} className="card-muted">
-                <h3 className="font-semibold text-brand-dark">{item.q}</h3>
-                <p className="mt-1 text-sm text-slate-700">{item.a}</p>
-              </article>
+      {/* Index « villes » */}
+      {isVilleIndex && (
+        <section className="border-b border-slate-200 py-8">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Choisissez votre ville</h2>
+          <div className="mt-4 space-y-5">
+            {page.villeGroups.map((group) => (
+              <div key={group.name}>
+                <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <img src={group.flag} alt="" className="h-3.5 w-5 rounded-sm object-cover" loading="lazy" />
+                  {group.name}
+                </p>
+                <LienGrille items={group.links} colonnes={4} />
+              </div>
             ))}
           </div>
         </section>
       )}
 
-      <section className="section-shell text-center">
-        <h2 className="section-title">Un projet d’équipement ? Parlons-en.</h2>
-        <p className="section-subtitle">Devis détaillé sous 24 h, installation clé en main et SAV local.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/devis-materiel-dentaire" className="btn-primary">Demander un devis</Link>
-          <Link to="/contact" className="btn-secondary">Nous contacter</Link>
+      {/* Page prix (soin × pays) */}
+      {isPrix && (
+        <section className="border-b border-slate-200 py-8">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Ce qui fait varier le prix</h2>
+          <p className="mb-3 mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+            Les mêmes soins affichent des écarts importants d’un cabinet à l’autre : voilà ce qui explique réellement
+            la différence.
+          </p>
+          <Points items={page.priceFactors} />
+        </section>
+      )}
+
+      {/* Page ville */}
+      {isVille && (
+        <section className="border-b border-slate-200 py-8">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Ce que nous livrons et installons</h2>
+          <div className="mt-3">
+            <Points items={page.features} />
+          </div>
+        </section>
+      )}
+
+      {/* Blocs repliés */}
+      <div className="py-2">
+        {isPrix && (
+          <Fold title="Ce qu’un devis doit contenir" count={`${page.features.length} points`}>
+            <Points items={page.features} />
+          </Fold>
+        )}
+        {isPrix && (
+          <Fold title="À vérifier avant de vous engager" count={`${page.verify.length} points`}>
+            <Points items={page.verify} />
+          </Fold>
+        )}
+        {(page.relatedPrix || []).length > 0 && (
+          <Fold title={`Autres repères de prix — ${page.breadcrumbName.replace('Matériel dentaire à ', '')}`} count={`${page.relatedPrix.length}`}>
+            <LienGrille items={page.relatedPrix} />
+          </Fold>
+        )}
+        {(page.relatedVilles || []).length > 0 && (
+          <Fold title={isVille ? 'Autres villes desservies' : 'Villes desservies dans ce pays'} count={`${page.relatedVilles.length}`}>
+            <LienGrille items={page.relatedVilles} />
+          </Fold>
+        )}
+        {page.relatedCountries.length > 0 && (
+          <Fold title="Le même sujet dans les autres pays" count={`${page.relatedCountries.length}`}>
+            <LienGrille items={page.relatedCountries.map((c) => ({ label: c.name, path: c.path }))} colonnes={4} />
+          </Fold>
+        )}
+        {page.relatedPages.length > 0 && (
+          <Fold title="Pour aller plus loin" count={`${page.relatedPages.length}`}>
+            <LienGrille items={page.relatedPages} />
+          </Fold>
+        )}
+        {page.articles.length > 0 && (
+          <Fold title="Guides et conseils" count={`${page.articles.length}`}>
+            <LienGrille items={page.articles} />
+          </Fold>
+        )}
+        {page.faq && (
+          <Fold title="Questions fréquentes" count={`${page.faq.length}`}>
+            <Faq items={page.faq} />
+          </Fold>
+        )}
+      </div>
+
+      {isPrix && (
+        <section className="border-t border-slate-200 py-7">
+          <h2 className="font-heading text-lg font-bold text-slate-900">AfriSmile n’est pas un cabinet dentaire</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+            Nous ne réalisons pas de soins : pour un traitement, adressez-vous à un chirurgien-dentiste. Nous équipons
+            les cabinets et cliniques de la sous-région en fauteuils, stérilisation, imagerie, instruments et
+            consommables, avec installation et service après-vente.
+          </p>
+        </section>
+      )}
+
+      <section className="border-t border-slate-200 pt-8">
+        <h2 className="font-heading text-xl font-bold text-slate-900">Un projet d’équipement ?</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Envoyez votre liste de besoins : nous répondons par un devis détaillé, avec les délais et les options
+          d’installation.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <Link to="/devis-materiel-dentaire" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+            Demander un devis →
+          </Link>
+          <Link to="/contact" className="text-slate-600 underline-offset-4 hover:text-brand-blue hover:underline">
+            Nous contacter
+          </Link>
         </div>
       </section>
     </main>

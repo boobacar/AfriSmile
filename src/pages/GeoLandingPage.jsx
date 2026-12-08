@@ -1,36 +1,54 @@
 import { Link, useLocation } from 'react-router-dom'
-import PageHero from '../components/PageHero'
-import QuickAnswer from '../components/QuickAnswer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import Fold from '../components/Fold'
 import { getGeoPageByPath } from '../data/geoData'
 import { PRIX_SOINS, PRIX_SOIN_ARTICLES, prixPathFor, villesForCountry } from '../data/geoPrix'
 
+// Hiérarchie volontairement courte : une réponse, un catalogue, les villes,
+// puis le reste (prix, guides, FAQ, autres pays) replié. Le contenu replié
+// reste dans le HTML — rien n'est retiré pour l'indexation.
+
 function FlagGrid({ items }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 md:grid-cols-4">
       {items.map((item) => (
         <Link
           key={item.path}
           to={item.path}
-          className="card-muted flex items-center gap-2 p-3 transition hover:border-brand"
+          className="flex items-center gap-2 py-1.5 text-sm text-slate-700 hover:text-brand-blue"
         >
-          <img src={item.flag} alt={`Drapeau ${item.name}`} className="h-4 w-6 shrink-0 rounded-sm object-cover" loading="lazy" />
-          <span className="text-sm font-medium text-slate-800">{item.name}</span>
+          <img src={item.flag} alt="" className="h-3.5 w-5 shrink-0 rounded-sm object-cover" loading="lazy" />
+          {item.name}
         </Link>
       ))}
     </div>
   )
 }
 
-function LinkChips({ items }) {
+function LinkList({ items, colonnes = 2 }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <ul className={`grid gap-x-6 gap-y-1.5 text-sm ${colonnes === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
       {items.map((item) => (
-        <Link key={item.path} to={item.path} className="btn-secondary">
-          {item.label}
-        </Link>
+        <li key={item.path}>
+          <Link to={item.path} className="text-slate-700 underline-offset-4 hover:text-brand-blue hover:underline">
+            {item.label}
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
+  )
+}
+
+function Faq({ items }) {
+  return (
+    <dl className="space-y-4">
+      {items.map((item) => (
+        <div key={item.q}>
+          <dt className="text-sm font-semibold text-slate-900">{item.q}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-slate-600">{item.a}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -48,16 +66,10 @@ export default function GeoLandingPage() {
     )
   }
 
-  const heroEyebrow =
-    page.family === 'competence'
-      ? 'Équipement dentaire professionnel'
-      : page.family === 'secteur'
-        ? 'Accompagnement de projets'
-        : page.family === 'pays'
-          ? 'Présence locale et livraison'
-          : 'Présence sous-régionale'
-
   const countrySlug = page.family === 'pays' ? page.path.replace('/pays/', '') : null
+  const isPays = page.family === 'pays'
+  const isIndex = page.family === 'pays-index'
+  const isProduit = page.family === 'competence' || page.family === 'secteur'
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -69,158 +81,206 @@ export default function GeoLandingPage() {
     })),
   }
 
-  const serviceJsonLd =
-    page.family !== 'pays-index'
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Service',
-          serviceType: 'Fourniture, installation et maintenance de matériel dentaire',
-          provider: { '@type': 'LocalBusiness', '@id': 'https://www.afrismile.net#organization' },
-          areaServed: [page.iso],
-          availableChannel: {
-            '@type': 'ServiceChannel',
-            serviceUrl: 'https://www.afrismile.net/devis-materiel-dentaire',
-            availableLanguage: ['fr'],
-          },
-        }
-      : null
+  const serviceJsonLd = !isIndex
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        serviceType: 'Fourniture, installation et maintenance de matériel dentaire',
+        provider: { '@type': 'LocalBusiness', '@id': 'https://www.afrismile.net#organization' },
+        areaServed: [page.iso],
+        availableChannel: {
+          '@type': 'ServiceChannel',
+          serviceUrl: 'https://www.afrismile.net/devis-materiel-dentaire',
+          availableLanguage: ['fr'],
+        },
+      }
+    : null
+
+  const prixItems =
+    isPays && countrySlug
+      ? PRIX_SOINS.filter((soin) => !(PRIX_SOIN_ARTICLES[countrySlug] || {})[soin.slug]).map((soin) => ({
+          label: `Prix ${soin.titleName}`,
+          path: prixPathFor(soin.slug, countrySlug),
+        }))
+      : []
 
   return (
-    <main className="container-page page-wrap space-y-10">
+    <main className="container-page pb-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       {serviceJsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} /> : null}
 
-      <Breadcrumbs items={[{ label: 'Accueil', to: '/' }, { label: page.breadcrumbName }]} />
+      <div className="pt-6">
+        <Breadcrumbs items={[{ label: 'Accueil', to: '/' }, { label: page.breadcrumbName }]} />
+      </div>
 
-      <PageHero eyebrow={heroEyebrow} title={page.h1} subtitle={page.lead} image={page.flag} chips={page.chips}>
-        <Link to="/devis-materiel-dentaire" className="btn-primary">Obtenir un devis</Link>
-        <Link to="/produits" className="btn-secondary">Parcourir le catalogue</Link>
-      </PageHero>
+      {/* En-tête */}
+      <header className="max-w-3xl border-b border-slate-200 pb-8 pt-5">
+        <h1 className="font-heading text-3xl font-extrabold leading-tight text-slate-900 md:text-4xl">{page.h1}</h1>
+        {isPays && page.note ? <p className="mt-4 text-[15px] leading-relaxed text-slate-700">{page.note}</p> : null}
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{page.lead}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <Link to="/devis-materiel-dentaire" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+            Demander un devis →
+          </Link>
+          <Link to="/produits" className="text-slate-600 underline-offset-4 hover:text-brand-blue hover:underline">
+            Voir le catalogue
+          </Link>
+        </div>
+      </header>
 
-      <QuickAnswer text={page.quickAnswer} />
+      {/* En bref */}
+      {isPays && page.cities && (
+        <dl className="grid gap-x-8 gap-y-4 border-b border-slate-200 py-7 text-sm sm:grid-cols-3">
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Livraison</dt>
+            <dd className="mt-1 text-slate-700">{page.cities.join(', ')}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Devis</dt>
+            <dd className="mt-1 text-slate-700">Sous 24 h, en {page.currency}, sans engagement</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Sur place</dt>
+            <dd className="mt-1 text-slate-700">Installation, réglages et formation de l’équipe</dd>
+          </div>
+        </dl>
+      )}
 
-      <section className="section-shell">
-        <h2 className="section-title">
-          {page.family === 'pays-index' ? 'Ce que nous proposons dans la sous-région' : 'Ce qui est inclus dans notre accompagnement'}
-        </h2>
-        <ul className="mt-4 grid gap-3 text-sm text-slate-700 md:grid-cols-2">
-          {page.features.map((feature) => (
-            <li key={feature} className="card-muted">{feature}</li>
-          ))}
-        </ul>
-      </section>
+      {/* Catalogue */}
+      {isPays && (
+        <section className="border-b border-slate-200 py-8">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Ce que nous installons ici</h2>
+          <div className="mt-4 space-y-4">
+            <LinkList items={page.relatedPages} />
+            {page.staticPages.length > 0 && (
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Pages dédiées</p>
+                <LinkList items={page.staticPages} colonnes={3} />
+              </div>
+            )}
+            {page.relatedSecteurs.length > 0 && (
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Par type de structure</p>
+                <LinkList items={page.relatedSecteurs} colonnes={3} />
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
-      {(page.family === 'competence' || page.family === 'secteur') && page.relatedCountries.length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">Aussi disponible dans la sous-région</h2>
-          <p className="section-subtitle">Le même accompagnement, pays par pays.</p>
+      {/* Villes */}
+      {isPays && (
+        <section className="border-b border-slate-200 py-7">
+          <h2 className="font-heading text-xl font-bold text-slate-900">Villes desservies</h2>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-slate-700">
+            {villesForCountry(countrySlug).map((ville) => (
+              <Link
+                key={ville.slug}
+                to={`/villes/${ville.slug}`}
+                className="underline-offset-4 hover:text-brand-blue hover:underline"
+              >
+                {ville.name}
+              </Link>
+            ))}
+            <Link to="/villes" className="text-slate-500 underline-offset-4 hover:underline">
+              Toutes les villes
+            </Link>
+          </p>
+        </section>
+      )}
+
+      {/* Index des pays */}
+      {isIndex && (
+        <section className="border-b border-slate-200 py-8">
+          <h2 className="font-heading text-xl font-bold text-slate-900">{page.relatedCountries.length} pays desservis</h2>
           <div className="mt-4">
             <FlagGrid items={page.relatedCountries} />
           </div>
         </section>
       )}
 
-      {page.family === 'pays' && (
+      {/* Compétences / secteurs */}
+      {isProduit && (
         <>
-          <section className="section-shell">
-            <h2 className="section-title">Tous nos équipements dans ce pays</h2>
-            <div className="mt-4">
-              <LinkChips items={page.relatedPages} />
-            </div>
-          </section>
-          <section className="section-shell">
-            <h2 className="section-title">Projets et structures accompagnés</h2>
-            <div className="mt-4">
-              <LinkChips items={page.relatedSecteurs} />
-            </div>
-          </section>
-          {page.staticPages.length > 0 && (
-            <section className="section-shell">
-              <h2 className="section-title">Pages dédiées</h2>
-              <div className="mt-4">
-                <LinkChips items={page.staticPages} />
-              </div>
-            </section>
-          )}
-          <section className="section-shell">
-            <h2 className="section-title">Villes desservies dans ce pays</h2>
-            <p className="section-subtitle">Livraison, installation et service après-vente, ville par ville.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {villesForCountry(countrySlug).map((ville) => (
-                <Link key={ville.slug} to={`/villes/${ville.slug}`} className="btn-secondary">
-                  Matériel dentaire à {ville.name}
-                </Link>
+          <section className="border-b border-slate-200 py-8">
+            <h2 className="font-heading text-xl font-bold text-slate-900">Ce qui est inclus</h2>
+            <ul className="mt-3 grid gap-1.5 text-sm text-slate-700 sm:grid-cols-2">
+              {page.features.map((feature) => (
+                <li key={feature} className="flex gap-2">
+                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-400" />
+                  {feature}
+                </li>
               ))}
-              <Link to="/villes" className="btn-secondary">Toutes les villes</Link>
-            </div>
+            </ul>
           </section>
-          <section className="section-shell">
-            <h2 className="section-title">Repères de prix par soin</h2>
-            <p className="section-subtitle">Ce qui fait varier le tarif et ce qu’un devis doit détailler.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {PRIX_SOINS.filter((soin) => !(PRIX_SOIN_ARTICLES[countrySlug] || {})[soin.slug]).map((soin) => (
-                <Link key={soin.slug} to={prixPathFor(soin.slug, countrySlug)} className="btn-secondary">
-                  Prix {soin.titleName}
-                </Link>
-              ))}
-              <Link to="/prix" className="btn-secondary">Tous les repères de prix</Link>
-            </div>
-          </section>
-          <section className="section-shell">
-            <h2 className="section-title">Les autres pays desservis</h2>
-            <div className="mt-4">
-              <FlagGrid items={page.relatedCountries} />
-            </div>
-          </section>
+
+          <div className="py-2">
+            {page.relatedCountries.length > 0 && (
+              <Fold title="Disponible dans les autres pays" count={`${page.relatedCountries.length}`}>
+                <FlagGrid items={page.relatedCountries} />
+              </Fold>
+            )}
+            {page.relatedPages.length > 0 && (
+              <Fold title="Pour aller plus loin" count={`${page.relatedPages.length} pages`}>
+                <LinkList items={page.relatedPages} />
+              </Fold>
+            )}
+            {page.articles.length > 0 && (
+              <Fold title="Guides et conseils" count={`${page.articles.length}`}>
+                <LinkList items={page.articles} />
+              </Fold>
+            )}
+            {page.faq.length > 0 && (
+              <Fold title="Questions fréquentes" count={`${page.faq.length}`}>
+                <Faq items={page.faq} />
+              </Fold>
+            )}
+          </div>
         </>
       )}
 
-      {page.family === 'pays-index' && (
-        <section className="section-shell">
-          <h2 className="section-title">17 pays desservis</h2>
-          <p className="section-subtitle">Cliquez sur un pays pour découvrir notre offre locale.</p>
-          <div className="mt-4">
-            <FlagGrid items={page.relatedCountries} />
-          </div>
-        </section>
-      )}
-
-      {(page.family === 'competence' || page.family === 'secteur') && (
-        <section className="section-shell">
-          <h2 className="section-title">Pour aller plus loin</h2>
-          <div className="mt-4">
-            <LinkChips items={page.relatedPages} />
-          </div>
-        </section>
-      )}
-
-      {page.articles.length > 0 && (
-        <section className="section-shell">
-          <h2 className="section-title">Guides et conseils</h2>
-          <div className="mt-4">
-            <LinkChips items={page.articles} />
-          </div>
-        </section>
-      )}
-
-      <section className="section-shell">
-        <h2 className="section-title">Questions fréquentes</h2>
-        <div className="mt-4 grid gap-3">
-          {page.faq.map((item) => (
-            <article key={item.q} className="card-muted">
-              <h3 className="font-semibold text-brand-dark">{item.q}</h3>
-              <p className="mt-1 text-sm text-slate-700">{item.a}</p>
-            </article>
-          ))}
+      {/* Blocs repliés : pays */}
+      {isPays && (
+        <div className="py-2">
+          {prixItems.length > 0 && (
+            <Fold title="Repères de prix par soin" count={`${prixItems.length}`}>
+              <p className="mb-3 text-sm text-slate-600">
+                Ce qui fait varier un tarif et ce qu’un devis doit détailler, soin par soin.
+              </p>
+              <LinkList items={prixItems} colonnes={3} />
+            </Fold>
+          )}
+          {page.articles.length > 0 && (
+            <Fold title="Guides et conseils" count={`${page.articles.length}`}>
+              <LinkList items={page.articles} />
+            </Fold>
+          )}
+          {page.faq.length > 0 && (
+            <Fold title="Questions fréquentes" count={`${page.faq.length}`}>
+              <Faq items={page.faq} />
+            </Fold>
+          )}
+          {page.relatedCountries.length > 0 && (
+            <Fold title="Les autres pays desservis" count={`${page.relatedCountries.length}`}>
+              <FlagGrid items={page.relatedCountries} />
+            </Fold>
+          )}
         </div>
-      </section>
+      )}
 
-      <section className="section-shell text-center">
-        <h2 className="section-title">Un projet d’équipement ? Parlons-en.</h2>
-        <p className="section-subtitle">Devis détaillé sous 24 h, installation clé en main et SAV local.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/devis-materiel-dentaire" className="btn-primary">Demander un devis</Link>
-          <Link to="/contact" className="btn-secondary">Nous contacter</Link>
+      <section className="border-t border-slate-200 pt-8">
+        <h2 className="font-heading text-xl font-bold text-slate-900">Un projet d’équipement ?</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Envoyez votre liste de besoins : nous répondons par un devis détaillé, avec les délais et les options
+          d’installation.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <Link to="/devis-materiel-dentaire" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+            Demander un devis →
+          </Link>
+          <Link to="/contact" className="text-slate-600 underline-offset-4 hover:text-brand-blue hover:underline">
+            Nous contacter
+          </Link>
         </div>
       </section>
     </main>

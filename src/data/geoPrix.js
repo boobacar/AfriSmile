@@ -828,8 +828,11 @@ export const PRIX_TITLE_OVERRIDES = {
   // pos 6,5, et « prothèse dentaire prix abidjan » en pos 4,1 sur 25 imp sans clic. Deux autres URL
   // servent un snippet quasi identique (« Prix prothèse dentaire à Abidjan » vs « en Côte
   // d’Ivoire ») : la page ville nomme donc d’abord la ville, puis les trois prothèses.
+  // Boucle GSC 14/12/2026 : 150 imp / 0 clic, pos 6,4 ; « prothèse dentaire prix abidjan » 38 imp
+  // pos 4,1 et « prothèse dentaire prix » 16 imp pos 2,4. Le title faisait 67 caractères
+  // (tronqué avant « en FCFA ») : ramené à 57, mêmes mots clés, « dentier » reste dans la description.
   '/prix/prothese-dentaire-abidjan': {
-    title: 'Prothèse dentaire à Abidjan : prix couronne, bridge, dentier en FCFA',
+    title: 'Prothèse dentaire Abidjan : prix couronne, bridge en FCFA',
     description:
       'Couronne, bridge ou dentier : à Abidjan, le prix dépend des dents concernées, du laboratoire et des essayages. Les postes qu’un devis doit détailler en FCFA.',
   },

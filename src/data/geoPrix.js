@@ -952,6 +952,39 @@ export const PRIX_TITLE_OVERRIDES = {
     description:
       'Aligneurs transparents à Abidjan : ce qui fait varier le prix des gouttières (nombre d’étapes, contrôles, finition), ce qu’un devis doit détailler en FCFA.',
   },
+  // Boucle GSC 14/12/2026 : cinq pages /prix/ encore au gabarit (jamais retitrées) ou dont le
+  // title ne nomme ni la ville, ni le matériau, ni l'ordre de la requête. Mesure 28 j
+  // (15/11→12/12) : Douala 175 imp / 3 clics / 1,7 % pos 5,7 (77 imp / 4 clics avant) ; Lomé
+  // 111 imp / 2 clics pos 6,2, requêtes « prix d'une prothèse dentaire » 10 imp et « appareil
+  // dentaire prix en fcfa au togo » 6 imp ; Guinée amovible 97 imp / 2 clics pos 4,7 après
+  // 7 clics la période précédente, « appareil dentaire prix en guinée conakry » 9 imp pos 6,4 ;
+  // Couronne Cameroun 47 imp / 1 clic pos 5,5 sur « couronne dentaire prix » (ordre inversé du
+  // title) ; Bamako 51 imp / 0 clic pos 5,6 (21 imp / 1 clic avant).
+  '/prix/prothese-dentaire-douala': {
+    title: 'Prothèse dentaire prix à Douala : couronne, bridge, dentier FCFA',
+    description:
+      'Couronne, bridge ou dentier à Douala : le prix d’une prothèse dépend des dents concernées, du laboratoire et des essayages. Ce qu’un devis doit détailler en FCFA.',
+  },
+  '/prix/prothese-dentaire-lome': {
+    title: 'Prix d’une prothèse dentaire à Lomé : couronne, bridge, FCFA',
+    description:
+      'Couronne, bridge ou dentier à Lomé : le prix d’une prothèse dentaire dépend du matériau, du nombre de dents et des essayages. Ce qu’un devis doit inclure au Togo.',
+  },
+  '/prix/prothese-amovible-dentier-guinee': {
+    title: 'Prix dentier en Guinée : prothèse amovible à Conakry, GNF',
+    description:
+      'Dentier partiel ou complet à Conakry : le prix d’une prothèse amovible dépend du matériau, du nombre de dents et du laboratoire. Ce qu’un devis doit inclure en GNF.',
+  },
+  '/prix/couronne-dentaire-cameroun': {
+    title: 'Couronne dentaire prix au Cameroun : céramique, zircone, FCFA',
+    description:
+      'Couronne céramique ou zircone au Cameroun : le prix dépend du matériau, de la dent et du laboratoire. Ce qu’un devis doit détailler avant la pose, en FCFA.',
+  },
+  '/prix/appareil-dentaire-bamako': {
+    title: 'Appareil dentaire prix à Bamako : bagues, gouttières, FCFA',
+    description:
+      'Bagues, gouttières ou appareil amovible à Bamako : le prix dépend du type, du bilan initial et du nombre de contrôles. Ce qu’un devis doit inclure en FCFA.',
+  },
 }
 
 export function getAllPrixPages() {

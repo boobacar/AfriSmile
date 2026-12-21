@@ -799,15 +799,20 @@ export const PRIX_TITLE_OVERRIDES = {
   // Boucle GSC 09/11/2026 : le title du 26/10 promettait « à Dakar », ce qui doublonnait
   // /prix/soins-dentaires-courants-dakar (180 imp, 1 clic) — les deux URL se disputaient le même
   // snippet. La page pays reprend une intention nationale, la page ville garde Dakar.
+  // Boucle GSC 21/12/2026 : title à 67 caractères, tronqué en SERP (le test du 07/12 sur la page
+  // Côte d'Ivoire n'avait pas été appliqué aux deux pages Sénégal). Mesure 28 j (21/11→18/12) :
+  // 106 imp, 0 clic, pos 8,5. La phrase en tête reste identique, seule la fin coupée part.
   '/prix/soins-dentaires-courants-senegal': {
-    title: 'Prix des soins dentaires au Sénégal : détartrage, carie, extraction',
+    title: 'Prix des soins dentaires au Sénégal : détartrage, carie',
     description:
       'Détartrage, traitement de carie, extraction : au Sénégal, le prix d’un soin dépend de l’acte, des radiographies et des séances. Tarifs FCFA à Dakar.',
   },
   // Boucle GSC 09/11/2026 : page ville jamais retitrée — « soins dentaires courants » n’est pas une
   // requête, alors qu’elle capte « tarif dentiste dakar » (31 imp, pos 9,1, 0 clic).
+  // Boucle GSC 21/12/2026 : title à 65 caractères, tronqué en SERP. 58 imp, 0 clic, pos 10,0,
+  // « tarif dentiste dakar » 41 imp pos 8,8. La phrase en tête reste identique.
   '/prix/soins-dentaires-courants-dakar': {
-    title: 'Tarif dentiste à Dakar : détartrage, plombage, extraction en FCFA',
+    title: 'Tarif dentiste à Dakar : détartrage, plombage en FCFA',
     description:
       'Combien facture un dentiste à Dakar ? Détartrage, plombage, extraction : le tarif dépend de l’acte, des radiographies et du nombre de séances.',
   },

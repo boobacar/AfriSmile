@@ -854,10 +854,10 @@ AfriSmile aide les cabinets dentaires à Dakar et en Afrique de l’Ouest à str
     slug: 'appareil-dentaire-prix-dakar-senegal-2026',
     title: 'Combien coûte un appareil dentaire au Sénégal ? Prix 2026 en FCFA',
     excerpt: 'Quel prix prévoir pour un appareil dentaire au Sénégal ? Comprenez les écarts de devis à Dakar, les éléments inclus et les points à vérifier avant de choisir.',
-    metaTitle: 'Appareil dentaire prix Dakar : bagues, gouttières, FCFA',
+    metaTitle: 'Appareil dentaire prix Sénégal et Dakar : bagues, gouttières',
     metaDescription: 'Appareil dentaire au Sénégal : ce qui fait varier le prix en FCFA à Dakar selon le type (bagues, gouttières, aligneurs) et ce qu’un devis doit inclure.',
     datePublished: '2026-07-01',
-    dateModified: '2026-11-23',
+    dateModified: '2026-12-21',
     content: `Les recherches “prix appareil dentaire au Sénégal”, “appareil dentaire prix en FCFA” et “appareil dentaire prix Dakar” mélange souvent plusieurs besoins : orthodontie, prothèse, gouttière, aligneur ou équipement de cabinet. Pour éviter les comparaisons trompeuses, le premier réflexe est de préciser l’indication clinique et le résultat attendu.
 
 Le prix dépend ensuite du matériau, du niveau de personnalisation, du laboratoire impliqué, des essayages, du délai de fabrication et du suivi après pose. Un devis sérieux doit donc détailler ce qui est inclus : empreinte ou scan, fabrication, ajustements, contrôles et éventuelles reprises.

@@ -818,13 +818,22 @@ export const PRIX_TITLE_OVERRIDES = {
   },
   // Boucle GSC 28/11/2026 : title à 79 caractères, tronqué en SERP ; 113 impressions et 0 clic
   // à la position 5,3 sur 28 jours. La phrase mesurée reste en tête, la partie coupée est retirée.
+  // Boucle GSC 21/12/2026 : crawl du 05/12, donc mesuré — 163 imp, 0 clic, pos 5,2 sur 28 j. Les
+  // requêtes attribuées sont des questions (« combien coûte un appareil dentaire » pos 3,7,
+  // « combien peut coûter un appareil dentaire » pos 5,0, « appareil dentaire coute combien ») et
+  // le title affirmatif n'en reprend aucune. La question passe en tête, le tarif FCFA reste.
   '/prix/appareil-dentaire-cameroun': {
-    title: 'Prix appareil dentaire au Cameroun : bagues, gouttières, FCFA',
+    title: 'Combien coûte un appareil dentaire au Cameroun ? Prix FCFA',
     description:
       'Appareil dentaire au Cameroun : tarifs FCFA à Douala et Yaoundé selon le type (bagues, gouttières, prothèse), ce qu’un devis inclut et comment le comparer.',
   },
+  // Boucle GSC 21/12/2026 : crawl du 20/12, donc mesuré — 180 imp, 3 clics, pos 4,7. Le title
+  // faisait 70 caractères (« …dentier en FCFA » coupé) et commençait par « Prix prothèse » alors
+  // que la requête tête est « prothèse dentaire prix yaoundé » (24 imp, pos 3,0, 0 clic), doublée
+  // de « prothèse dentaire prix » (4 imp, pos 2,5). Ordre de requête + 55 caractères, « dentier »
+  // reste dans la description.
   '/prix/prothese-dentaire-yaounde': {
-    title: 'Prix prothèse dentaire à Yaoundé : couronne, bridge et dentier en FCFA',
+    title: 'Prothèse dentaire prix Yaoundé : couronne, bridge, FCFA',
     description:
       'Prothèse dentaire à Yaoundé : couronne, bridge, dentier ou prothèse sur implant, et les postes qui font varier le devis en FCFA au Cameroun.',
   },

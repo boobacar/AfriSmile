@@ -32,6 +32,13 @@ export const CATEGORIES = [
     description:
       'L’essentiel du plateau technique : gels de mordançage et barrières gingivales, résines provisoires, ciments et pâtes canalaires, solvants de désobturation, révélateurs de carie, fluorure d’argent diamine, pâtes de dévitalisation et canules d’aspiration. Tous de la marque Longly, dans les conditionnements du fournisseur.',
   },
+  {
+    slug: 'imagerie',
+    nom: 'Imagerie',
+    accroche: 'Scanners intra-oraux et capteurs radiologiques numériques.',
+    description:
+      'L’empreinte numérique et la radiologie intra-orale : deux scanners intra-oraux Appledental (version 5.0 et AI Eco-Scanner 02) et un capteur à rayons X taille 2. Le scanner remplace l’empreinte physique pour les couronnes, bridges, facettes, inlays et implants ; le capteur produit l’image radiographique directement sur l’ordinateur du cabinet.',
+  },
 ]
 
 const img = (name, alt) => ({ src: `/assets/produits/${name}.jpg`, alt })
@@ -863,6 +870,114 @@ export const PRODUCTS = [
       title: 'Canule d’aspiration jetable (saliva ejector) | AfriSmile',
       description:
         'Canule d’aspiration jetable à embout recourbé pour évacuer salive et eau de refroidissement pendant les soins. Consommable pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'scanner-intra-oral-v5',
+    categorie: 'imagerie',
+    nom: 'Scanner intra-oral Version 5.0',
+    modele: 'Appledental — Version 5.0',
+    accroche: 'Empreinte complète de l’arcade, rendu 3D en temps réel.',
+    description: [
+      'Le scanner intra-oral Version 5.0 est présenté par le fournisseur comme sa dernière génération d’empreinte numérique : numérisation continue de l’arcade sans interruption, assemblage automatique des images et rendu 3D en temps réel.',
+      'La tête de numérisation est conçue pour un accès plus profond et limite la buée dans les zones humides. Les couleurs et les détails de texture sont restitués pour les cas de restauration, d’orthodontie et d’implantologie. Le kit est livré avec sa valise, ses embouts et son câble.',
+    ],
+    points: [
+      'Numérisation de 5e génération',
+      'Rendu 3D en temps réel, assemblage automatique',
+      'Tête anti-buée, accès profond',
+      'Export rapide, compatible CAO/FAO',
+      'Valise, embouts et câble fournis',
+    ],
+    specs: [
+      { label: 'Marque', value: 'Appledental' },
+      { label: 'Modèle', value: 'Scanner intra-oral Version 5.0' },
+      { label: 'Technologie', value: 'Numérisation 5e génération' },
+      { label: 'Rendu', value: '3D en temps réel, assemblage automatique' },
+      { label: 'Compatibilité', value: 'Flux numériques CAO/FAO' },
+      { label: 'Applications', value: 'Couronnes, bridges, facettes, inlays et onlays, implants, orthodontie' },
+    ],
+    images: [
+      img('img-scanner-intra-oral-v5-1', 'Scanner intra-oral Appledental version 5.0, vue de trois quarts'),
+      img('img-scanner-intra-oral-v5-2', 'Kit du scanner intra-oral version 5.0 : valise, embouts et câble'),
+      img('img-scanner-intra-oral-v5-3', 'Scanner intra-oral version 5.0 et son support'),
+    ],
+    seo: {
+      title: 'Scanner intra-oral Version 5.0 Appledental | AfriSmile',
+      description:
+        'Scanner intra-oral Appledental Version 5.0 : empreinte complète de l’arcade, rendu 3D en temps réel, compatible CAO/FAO. Devis pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'eco-scanner-02',
+    categorie: 'imagerie',
+    nom: 'Scanner intra-oral AI Eco-Scanner 02',
+    modele: 'APPLEDENTAL — Eco-Scanner 02',
+    accroche: '20 µm de précision, numérisation en 40 s, filtrage IA des tissus mous.',
+    description: [
+      'L’AI Eco-Scanner 02 numérise une arcade en 40 secondes avec une précision de 20 µm et une profondeur de scan de 23 mm. Un filtrage par intelligence artificielle retire les interférences des lèvres, de la langue et des tissus mous pendant le scan.',
+      'Le calibrage est automatique et le contrôle de mouvement est intégré. La tête se branche en USB 3.0 ou Type-C, sans préchauffage, et l’embout de 20 × 17 mm est détachable pour l’entretien. Le scanner pèse 229 g.',
+    ],
+    points: [
+      'Précision 20 µm, profondeur de scan 23 mm',
+      'Numérisation en 40 s',
+      'Filtrage IA des lèvres, de la langue et des tissus mous',
+      'Calibrage automatique, contrôle de mouvement',
+      'USB 3.0 et Type-C, câble détachable',
+    ],
+    specs: [
+      { label: 'Marque', value: 'APPLEDENTAL' },
+      { label: 'Modèle', value: 'Eco-Scanner 02' },
+      { label: 'Précision', value: '20 µm' },
+      { label: 'Profondeur de scan', value: '23 mm' },
+      { label: 'Vitesse', value: '40 s' },
+      { label: 'Dimensions', value: '264 × 37 × 46 mm' },
+      { label: 'Embout', value: '20 × 17 mm' },
+      { label: 'Poids', value: '229 g' },
+      { label: 'Interface', value: 'USB 3.0 + Type-C' },
+      { label: 'Alimentation', value: 'DC 12 V 2 A' },
+    ],
+    images: [
+      img('img-eco-scanner-02-1', 'Scanner intra-oral Appledental AI Eco-Scanner 02 sur son socle'),
+      img('img-eco-scanner-02-2', 'Scanner AI Eco-Scanner 02, vue de profil'),
+    ],
+    seo: {
+      title: 'Scanner intra-oral AI Eco-Scanner 02 | AfriSmile',
+      description:
+        'Scanner intra-oral APPLEDENTAL AI Eco-Scanner 02 : précision 20 µm, scan en 40 s, filtrage IA et calibrage automatique. Devis pour cabinets dentaires.',
+    },
+  },
+  {
+    slug: 'capteur-rx-size-2',
+    categorie: 'imagerie',
+    nom: 'Capteur à rayons X taille 2',
+    modele: 'Appledental — Size 2',
+    accroche: 'La radiographie intra-orale transmise directement à l’ordinateur.',
+    description: [
+      'Capteur radiographique intra-oral au format taille 2, relié par câble USB à l’ordinateur du cabinet. L’image apparaît directement sur l’écran, sans développement ni numérisation de plaque.',
+      'Le fournisseur le présente comme un capteur à comptage de photons, en conversion directe et sans scintillateur : résistant à l’humidité et aux chocs, pour une durée de vie allongée.',
+    ],
+    points: [
+      'Format taille 2',
+      'Comptage de photons, conversion directe',
+      'Sans scintillateur',
+      'Résistant à l’humidité et aux chocs',
+      'Connexion USB',
+    ],
+    specs: [
+      { label: 'Type', value: 'Capteur radiographique intra-oral' },
+      { label: 'Taille', value: '2' },
+      { label: 'Technologie', value: 'Comptage de photons, conversion directe, sans scintillateur' },
+      { label: 'Connectique', value: 'USB' },
+    ],
+    images: [
+      img('img-capteur-rx-size-2-1', 'Capteur à rayons X intra-oral taille 2 avec boîtier USB'),
+      img('img-capteur-rx-size-2-2', 'Capteur radiologique intra-oral taille 2 et son câble'),
+    ],
+    seo: {
+      title: 'Capteur à rayons X intra-oral taille 2 | AfriSmile',
+      description:
+        'Capteur radiographique intra-oral taille 2 à comptage de photons, connexion USB, image directe sur l’ordinateur du cabinet. Devis matériel dentaire.',
     },
   },
 

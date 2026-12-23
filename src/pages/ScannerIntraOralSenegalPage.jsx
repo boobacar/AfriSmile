@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import QuickAnswer from '../components/QuickAnswer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import { PRODUCTS, produitPathFor } from '../data/catalog'
 
 const faqs = [
   { q: 'Un scanner intra-oral est-il rentable ?', a: 'Oui, il peut réduire les reprises, accélérer la prise d’empreinte et améliorer l’expérience patient.' },
@@ -60,6 +61,26 @@ export default function ScannerIntraOralSenegalPage() {
           <div className="card-muted text-sm text-slate-700"><strong>Cas fréquents</strong><br/>Prothèse, esthétique, orthodontie, implantologie et communication patient.</div>
           <div className="card-muted text-sm text-slate-700"><strong>Critères techniques</strong><br/>Précision, rapidité, ergonomie, format d’export et stabilité du logiciel.</div>
           <div className="card-muted text-sm text-slate-700"><strong>Accompagnement</strong><br/>Démonstration, formation, mise en place au cabinet et aide après installation.</div>
+        </div>
+      </section>
+
+      <section className="section-shell">
+        <h2 className="section-title">Les modèles que nous livrons</h2>
+        <p className="section-subtitle">Photos et caractéristiques réelles, prix sur devis.</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {['scanner-intra-oral-v5', 'eco-scanner-02', 'capteur-rx-size-2'].map((slug) => {
+            const produit = PRODUCTS.find((item) => item.slug === slug)
+            if (!produit) return null
+            return (
+              <Link key={slug} to={produitPathFor(produit)} className="group">
+                <div className="flex aspect-[4/3] items-center justify-center bg-slate-50">
+                  <img src={produit.images[0].src} alt={produit.images[0].alt} loading="lazy" className="h-full w-full object-contain p-3" />
+                </div>
+                <p className="mt-3 text-[11px] font-medium uppercase tracking-wide text-slate-500">{produit.modele}</p>
+                <p className="mt-1 text-sm font-medium text-slate-900 group-hover:text-brand-blue">{produit.nom}</p>
+              </Link>
+            )
+          })}
         </div>
       </section>
 

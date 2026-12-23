@@ -1019,6 +1019,7 @@
   <url><loc>https://www.afrismile.net/produits/sterilisation</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.afrismile.net/produits/mobilier-cabinet</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.afrismile.net/produits/consommables</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.afrismile.net/produits/imagerie</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.afrismile.net/produits/unites-dentaires/m8-pro</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.afrismile.net/produits/unites-dentaires/m9-plus</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.afrismile.net/produits/unites-dentaires/m2-plus</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
@@ -1044,4 +1045,7 @@
   <url><loc>https://www.afrismile.net/produits/consommables/desocclusol</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.afrismile.net/produits/consommables/onguent-parodontal</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.afrismile.net/produits/consommables/canule-aspiration</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.afrismile.net/produits/imagerie/scanner-intra-oral-v5</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.afrismile.net/produits/imagerie/eco-scanner-02</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.afrismile.net/produits/imagerie/capteur-rx-size-2</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
 </urlset>

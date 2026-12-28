@@ -61,7 +61,7 @@ AfriSmile ne fabrique pas de prothèses pour les patients, mais équipe les cabi
     slug: 'implant-dentaire-prix-dakar-senegal-2026',
     title: 'Implant dentaire à Dakar : tarifs, étapes et conseils pour choisir (2026)',
     excerpt: 'Combien coûte un implant dentaire à Dakar ? Étapes de pose, rôle de l’imagerie 3D, éléments qui font varier le tarif au Sénégal et points à vérifier.',
-    metaTitle: 'Prix implant dentaire à Dakar : tarifs FCFA, pose et couronne au Sénégal',
+    metaTitle: 'Prix implant dentaire à Dakar : tarifs FCFA et pose',
     metaDescription: 'Prix d’un implant dentaire à Dakar : implant, pilier, couronne et imagerie sont souvent facturés séparément. Ce qu’un devis au Sénégal doit détailler.',
     datePublished: '2026-08-16',
     dateModified: '2026-10-26',
